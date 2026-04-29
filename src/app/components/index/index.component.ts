@@ -1,11 +1,8 @@
 
 import {Component, OnInit} from '@angular/core';
-import {HeaderComponent} from "./header/header.component";
 import {animate, style, transition, trigger} from "@angular/animations";
-import {NgOptimizedImage} from "@angular/common";
 import {Carousel} from "primeng/carousel";
 import {TranslateModule} from "@ngx-translate/core";
-import {FooterComponent} from "./footer/footer.component";
 import {IndexService} from "../../services/index.service";
 import {Index} from "../../interfaces";
 import { environment } from '../../../environments/environment';
@@ -69,9 +66,9 @@ export class IndexComponent implements OnInit {
   constructor(private indexService:IndexService) {
   }
   ngOnInit(){
-    this.indexService.getIndexData().subscribe((data)=>{
-      this.indexData = data.data
-    })
+    // this.indexService.getIndexData().subscribe((data)=>{
+    //   this.indexData = data.data
+    // })
   }
 
   protected readonly imagePrefix = imagePrefix;

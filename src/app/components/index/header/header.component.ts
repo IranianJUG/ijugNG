@@ -28,11 +28,11 @@ export class HeaderComponent implements OnInit {
   languages = ['fa', 'en'];
   headerMenu = [
     {
-      route: '/#',
+      route: '/about',
       name: 'about',
     },
     {
-      route: '/#',
+      route: '/contact',
       name: 'contact',
     },
     {
