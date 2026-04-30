@@ -8,6 +8,7 @@ import {Index} from "../../interfaces";
 import { environment } from '../../../environments/environment';
 import {PersianDatePipe} from "../../pipes/persian-date.pipe";
 import {RouterLink} from "@angular/router";
+import {Image} from "primeng/image";
 
 const imagePrefix = environment.IMAGE_URL;
 const sliderPrefix = environment.PUBLIC_URL;
@@ -20,6 +21,7 @@ const sliderPrefix = environment.PUBLIC_URL;
     TranslateModule,
     PersianDatePipe,
     RouterLink,
+    Image,
   ],
   templateUrl: './index.component.html',
   styleUrl: './index.component.scss',
