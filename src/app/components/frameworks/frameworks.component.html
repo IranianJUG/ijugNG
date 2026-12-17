@@ -1,0 +1,68 @@
+<section class="max-w-5xl mx-auto px-6 py-12">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold brand-text">
+      {{ 'frameworks.title' | translate }}
+    </h1>
+    <p class="mt-3 text-lg text-gray-600">
+      {{ 'frameworks.subtitle' | translate }}
+    </p>
+    <div class="mt-4 flex justify-center">
+      <span class="inline-block h-1 w-24 rounded-full brand-bg"></span>
+    </div>
+  </div>
+
+  <app-carousel
+    [items]="frameworks"
+    [visibleCount]="1"
+    [scrollCount]="1"
+    [label]="'frameworks.title' | translate"
+  >
+    <ng-template #carouselItem let-item>
+      @let t = text(item);
+      <article class="framework-card bg-white rounded-2xl shadow-sm border border-gray-100 p-4 md:p-8">
+        <header class="flex flex-col sm:flex-row items-center gap-6 mb-6">
+          <div class="logo-box shrink-0">
+            <img [src]="item.logo" [alt]="item.title" class="max-h-28 max-w-28 object-contain" />
+          </div>
+          <div class="text-center sm:text-start">
+            <h2 class="text-2xl font-bold text-gray-900">{{ item.title }}</h2>
+            @if (versions()[item.key]; as version) {
+              <p class="mt-1">
+                <span class="version-badge" [title]="'frameworks.updatedOn' | translate: { date: updatedOn() }">
+                  {{ 'frameworks.latestVersion' | translate }}:
+                  <bdi dir="ltr" class="font-semibold">{{ version }}</bdi>
+                </span>
+              </p>
+            }
+            <a
+              [href]="item.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-block text-sm brand-text hover:underline"
+            >{{ 'frameworks.website' | translate }} ↗</a>
+          </div>
+        </header>
+
+        <p class="text-gray-700 leading-8 text-start md:text-justify">{{ t.intro }}</p>
+
+        @if (t.features.length) {
+          <h3 class="mt-6 mb-3 font-semibold text-gray-900">
+            {{ 'frameworks.features' | translate }}
+          </h3>
+          <ul class="grid gap-3 md:grid-cols-2">
+            @for (feature of t.features; track feature.name) {
+              <li class="feature rounded-xl bg-gray-50 p-4">
+                <span class="block font-semibold text-gray-900" dir="auto">{{ feature.name }}</span>
+                <span class="block mt-1 text-sm text-gray-600 leading-7">{{ feature.text }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (t.outro) {
+          <p class="mt-6 text-gray-700 leading-8 text-start md:text-justify">{{ t.outro }}</p>
+        }
+      </article>
+    </ng-template>
+  </app-carousel>
+</section>

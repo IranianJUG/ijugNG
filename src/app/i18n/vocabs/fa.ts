@@ -7,7 +7,18 @@ export const locale = {
     common: { loading: 'در حال بارگذاری…' },
     menu: {
       about: 'درباره ما', contact: 'تماس با ما', blog: 'وبلاگ',
-      events: 'رویدادها', resources: 'منابع',
+      events: 'رویدادها', resources: 'منابع', frameworks: 'فریمورک‌ها', specifications: 'مشخصه‌ها',
+    },
+    frameworks: {
+      title: 'فریمورک‌ها', subtitle: 'آشنایی با فریمورک‌های محبوب اکوسیستم جاوا',
+      features: 'ویژگی‌های کلیدی', website: 'وب‌سایت رسمی',
+      latestVersion: 'آخرین نسخه', updatedOn: 'به‌روزرسانی در {{date}}',
+    },
+    specifications: {
+      title: 'مشخصه‌ها', subtitle: 'استانداردها و مشخصه‌های Jakarta EE و MicroProfile',
+      allOnSite: 'فهرست کامل در وب‌سایت رسمی', viewSpec: 'مشاهده مشخصه', filter: 'فیلتر بر اساس دسته',
+      underDevelopment: 'در حال توسعه',
+      groups: { all: 'همه', profile: 'پلتفرم و پروفایل‌ها', coreprofile: 'Core Profile', webprofile: 'Web Profile', platform: 'Platform', standalone: 'مستقل' },
     },
     home: {
       hero: 'انجمن کاربران جاوا ایران', recentEvents: 'رویدادهای اخیر',

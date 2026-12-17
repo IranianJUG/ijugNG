@@ -7,7 +7,18 @@ export const locale = {
     common: { loading: 'Loading…' },
     menu: {
       about: 'About us', contact: 'Contact us', blog: 'Blog',
-      events: 'Events', resources: 'Resources',
+      events: 'Events', resources: 'Resources', frameworks: 'Frameworks', specifications: 'Specifications',
+    },
+    frameworks: {
+      title: 'Frameworks', subtitle: 'Popular frameworks in the Java ecosystem',
+      features: 'Key features', website: 'Official website',
+      latestVersion: 'Latest version', updatedOn: 'Updated on {{date}}',
+    },
+    specifications: {
+      title: 'Specifications', subtitle: 'Jakarta EE and MicroProfile standards and specifications',
+      allOnSite: 'Full list on the official website', viewSpec: 'View specification', filter: 'Filter by group',
+      underDevelopment: 'Under development',
+      groups: { all: 'All', profile: 'Platform & profiles', coreprofile: 'Core Profile', webprofile: 'Web Profile', platform: 'Platform', standalone: 'Standalone' },
     },
     home: {
       hero: 'Iranian Java User Group', recentEvents: 'Recent events',
