@@ -1,36 +1,35 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
-import { Carousel } from 'primeng/carousel';
 import * as L from 'leaflet';
 
 import { EventService } from '../../../services/event.service';
 import { EventInterface } from '../../../interfaces/event';
 import { PersianDatePipe } from '../../../pipes/persian-date.pipe';
 import { environment } from '../../../../environments/environment';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
+import { CarouselComponent, CarouselBreakpoint } from '../../../shared/components/carousel/carousel.component';
 
 const imagePrefix = environment.IMAGE_URL;
 
 @Component({
-  selector: 'app-event',
-  templateUrl: './event.component.html',
-  styleUrl: './event.component.scss',
-  standalone: true,
-  imports: [Carousel, PersianDatePipe],
+    selector: 'app-event',
+    templateUrl: './event.component.html',
+    styleUrl: './event.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [CarouselComponent, PersianDatePipe, TranslateModule, RouterLink]
 })
 export class EventComponent implements OnInit {
   @Input() slug!: string;
   protected readonly imagePrefix = imagePrefix;
   event: EventInterface | undefined;
-  safeDescription: SafeHtml | undefined;
-  remainCountMessage: string = '';
-  priceMessage: string = '';
   isBuyButtonDisabled: boolean = false;
-  galleryContent: any[] = [];
+  eventLoading = true;
+  galleryContent: string[] = [];
 
-  responsiveOptions = [
+  responsiveOptions: CarouselBreakpoint[] = [
     {
       breakpoint: '1400px',
       numVisible: 2,
@@ -56,26 +55,24 @@ export class EventComponent implements OnInit {
 
   constructor(
     private eventService: EventService,
-    private sanitizer: DomSanitizer,
     private httpClient: HttpClient,
-    private router: Router
+    private translate: TranslateService
   ) {}
 
   ngOnInit(): void {
-    this.eventService.getOne(this.slug).subscribe((response) => {
+    this.eventService.getOne(this.slug).pipe(finalize(() => this.eventLoading = false)).subscribe((response) => {
       this.event = response.data;
 
       this.isBuyButtonDisabled =
         this.event?.remain_count === 0 || this.event?.price == null;
 
-      this.setMessages();
-      this.descriptionModifier();
       this.loadGallery();
       this.getLocation();
     });
   }
 
   protected isEventExpired(eventTime: string): boolean {
+    if (!eventTime) return false;
     const today = new Date();
     const todayString = today.toISOString().split('T')[0];
     const eventDate = new Date(eventTime.split(' ')[0]);
@@ -91,12 +88,12 @@ export class EventComponent implements OnInit {
           if (response.data.pay_status == false) {
             this.redirectToPaymentPage(response.data.payment_id);
           } else {
-            alert('خرید با موفقیت انجام شد.');
+            alert(this.translate.instant('errors.purchaseSuccess'));
           }
         } else if (response.message) {
-          alert(response.message);
+          alert(this.translate.instant('errors.purchaseFailed'));
         } else {
-          alert('خرید ناموفق بود. لطفا دوباره تلاش کنید.');
+          alert(this.translate.instant('errors.purchaseFailed'));
         }
       });
   }
@@ -107,51 +104,35 @@ export class EventComponent implements OnInit {
     // this.router.navigateByUrl(url);
   }
 
-  private setMessages(): void {
-    this.remainCountMessage =
-      'ظرفیت: ' +
-      (this.event?.remain_count === -1
-        ? 'نامحدود'
-        : this.event?.remain_count === 0
-        ? 'ظرفیت تکمیل'
-        : this.event?.remain_count?.toString());
-
-    this.priceMessage =
-      'قیمت: ' +
-      (this.event?.price == 0
-        ? 'رایگان'
-        : this.event?.price != null
-        ? this.formatCurrency(this.event.price, 'IRR')
-        : '');
+  get remainCountMessage(): string {
+    const count = this.event?.remain_count;
+    const capacity = count === -1
+      ? this.translate.instant('event.unlimited')
+      : count === 0
+        ? this.translate.instant('event.soldOut')
+        : new Intl.NumberFormat(this.locale).format(count ?? 0);
+    return `${this.translate.instant('event.capacity')}: ${capacity}`;
   }
 
-  private descriptionModifier(): void {
-    this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(
-      this.event?.description || ''
-    );
+  get priceMessage(): string {
+    const price = this.event?.price;
+    const amount = price === 0
+      ? this.translate.instant('event.free')
+      : price != null
+        ? this.formatCurrency(price, 'IRR')
+        : '';
+    return `${this.translate.instant('event.price')}: ${amount}`;
+  }
+
+  private get locale(): string {
+    return this.translate.currentLang === 'fa' ? 'fa-IR' : 'en-US';
   }
 
   private loadGallery(): void {
     if (this.event?.gallery && this.event.gallery.length > 0) {
-      this.galleryContent = this.event.gallery.map((image) => {
-        return {
-          content: `<div class="items-center justify-center gap-4">
-                      <div class=" flex w-full items-center justify-center">
-                          <img src="${this.imagePrefix}/${image}" alt="Gallery image" class="w-full h[100%] rounded-lg">
-                      </div>
-                    </div>`,
-        };
-      });
+      this.galleryContent = this.event.gallery;
     } else {
-      this.galleryContent = [
-        {
-          content: `<div class="items-center justify-center gap-4">
-                    <div class=" flex w-full items-center justify-center">
-                        <img src="default-image.jpg" alt="Default Image" class="w-full h-auto rounded-lg">
-                    </div>
-                  </div>`,
-        },
-      ];
+      this.galleryContent = ['default-image.jpg'];
     }
   }
 
@@ -164,7 +145,7 @@ export class EventComponent implements OnInit {
       : 0;
     const locName = this.event?.location_name
       ? this.event?.location_name
-      : 'مکان رویداد';
+      : this.translate.instant('event.location');
 
     const map = L.map('map').setView([lat, lng], 13);
 
@@ -177,7 +158,7 @@ export class EventComponent implements OnInit {
   }
 
   private formatCurrency(amount: number, currencyCode: string = 'IRR'): string {
-    return new Intl.NumberFormat('fa-IR', {
+    return new Intl.NumberFormat(this.locale, {
       style: 'currency',
       currency: currencyCode,
     }).format(amount);

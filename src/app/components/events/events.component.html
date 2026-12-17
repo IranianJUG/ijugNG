@@ -1,14 +1,14 @@
 <div class="container mx-auto mt-10 min-h-[30rem]">
-  <h2 class="font-semibold text-2xl">رویدادها</h2>
+  <h2 class="font-semibold text-2xl">{{ 'event.events' | translate }}</h2>
   <div class="breadcrumbs text-sm text-gray-500/70">
     <ul>
-      <li><a>خانه</a></li>
-      <li><a>رویدادها</a></li>
+      <li><a routerLink="/">{{ 'event.home' | translate }}</a></li>
+      <li><a routerLink="/events">{{ 'event.events' | translate }}</a></li>
     </ul>
   </div>
 
   <div class="grid grid-cols-4 max-md:grid-cols-3 max-sm:grid-cols-2 mt-10">
-    @for (item of events; track item) {
+    @for (item of events(); track item) {
     <a [routerLink]="[item.slug]">
       <div
         class="carousel-item m-2 bg-gray-100 rounded-xl flex-col transform hover:shadow-lg"
@@ -25,12 +25,14 @@
         <div class="pt-4 pb-2 px-2">
           <!--Footer-->
           <p class="font-semibold">{{ item.name }}</p>
-          <p class="pt-2 text-gray-400 ltr">
+          <p class="pt-2 text-gray-400" dir="auto">
             {{ item.event_time | persianDate : "jYYYY/jMM/jDD - HH:mm" }}
           </p>
         </div>
       </div>
     </a>
+    } @empty {
+      <p class="col-span-full py-12 text-center text-gray-500">{{ 'event.noEvents' | translate }}</p>
     }
   </div>
 </div>

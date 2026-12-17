@@ -1,61 +1,87 @@
-
 export const locale = {
   lang: 'fa',
   data: {
-    languages: {
-      en: '🇺🇸 انگلیسی',
-      fa: '🇮🇷 فارسی'
+    app: { title: 'انجمن کاربران جاوا ایران', brand: 'انجمن کاربران جاوا ایران (IJUG)' },
+    languages: { en: '🇺🇸 انگلیسی', fa: '🇮🇷 فارسی', select: 'انتخاب زبان' },
+    accessibility: { previous: 'قبلی', next: 'بعدی', slide: 'اسلاید', slideNumber: 'اسلاید {slideNumber}', pageLabel: 'صفحه {page}' },
+    common: { loading: 'در حال بارگذاری…' },
+    menu: {
+      about: 'درباره ما', contact: 'تماس با ما', blog: 'وبلاگ',
+      events: 'رویدادها', resources: 'منابع',
     },
-    event:{
-      name:'نام',
-      price:'مبلغ',
-      date:'تاریخ',
-      time:'ساعت',
-      action:'عملیات',
+    home: {
+      hero: 'انجمن کاربران جاوا ایران', recentEvents: 'رویدادهای اخیر',
+      recentEventsDescription: 'رویدادها و گردهمایی‌های اخیر و پیش رو',
+      noRecentEvents: 'هنوز رویداد تازه‌ای برای نمایش وجود ندارد.',
+      topics: 'موضوعات', topicsDescription: 'موضوعات و سرفصل‌هایی که اخیراً درباره آن‌ها گفت‌وگو شده است',
+      mentors: 'مدرسان اخیر', mentorsDescription: 'مدرس‌هایی که در رویدادهای اخیر همراه ما بوده‌اند',
+      statistics: 'آمار انجمن', statisticsDescription: 'آمار رویدادها و جامعه کاربران IJUG',
+      sponsors: 'حامیان مالی', chart: 'نمودار آمار', sponsorLogo: 'نشان حامی مالی',
+      noSponsors: 'هنوز حامی مالی‌ای برای نمایش وجود ندارد.',
+      noTopics: 'هنوز موضوعی برای نمایش وجود ندارد.', noMentors: 'هنوز مدرسی برای نمایش وجود ندارد.',
     },
-    payment:{
-      traceNumber:'کد پیگیری',
-      amount:'مبلغ',
-      model:'دلیل',
-      status:'وضعیت',
+    user: {
+      login: 'ورود', logout: 'خروج', register: 'ایجاد حساب کاربری', profile: 'حساب کاربری',
+      tickets: 'بلیت‌ها', payments: 'پرداخت‌ها',
+      detail: { name: 'نام و نام خانوادگی', firstName: 'نام', lastName: 'نام خانوادگی', position: 'عنوان شغلی', mobile: 'شماره همراه', nationalCode: 'کد ملی', company: 'شرکت', email: 'ایمیل' },
     },
-    errors:{
-      Validation_errors:'خطای اعتبارسنجی',
-      User_Not_Found:'کاربر یافت نشد',
-      OTP_does_not_exist:'کد وارد شده صحیح نمی باشد',
-      Unauthenticated:'برای انجام عملیات نیازمند است وارد شوید',
-      The_email_has_already_been_taken : 'این ایمیل قبلا ثبت شده است',
-      The_mobile_has_already_been_taken :'این شماره تلفن قبلا ثبت شده است',
-      The_national_code_has_already_been_taken :'این کد ملی قبلا ثبت شده است',
+    auth: {
+      phone: 'شماره تلفن همراه', phonePlaceholder: '09123456789', requestCode: 'ارسال کد تأیید',
+      verifyTitle: 'تأیید کد ورود', sentCode: 'کد تأیید',
+      resendCode: 'کدی دریافت نکرده‌اید؟ ارسال دوباره', name: 'نام', lastName: 'نام خانوادگی',
+      email: 'ایمیل', nationalCode: 'کد ملی', position: 'عنوان شغلی', company: 'شرکت',
+      required: 'تکمیل این فیلد الزامی است.', invalidEmail: 'یک نشانی ایمیل معتبر وارد کنید.',
+      invalidPhone: 'شماره همراه باید ۱۱ رقم باشد.', invalidOtp: 'کد تأیید ۶ رقمی را وارد کنید.',
+      messageTooShort: 'پیام باید دست‌کم ۱۰ نویسه داشته باشد.',
     },
-    models:{
-      event:'رویداد'
+    event: {
+      name: 'نام', price: 'مبلغ', date: 'تاریخ', time: 'ساعت', action: 'عملیات',
+      home: 'خانه', events: 'رویدادها', registered: 'بلیت این رویداد برای شما ثبت شده است.',
+      expired: 'مهلت این رویداد به پایان رسیده است.', buy: 'خرید بلیت', capacity: 'ظرفیت',
+      unlimited: 'نامحدود', soldOut: 'ظرفیت تکمیل است', free: 'رایگان', location: 'مکان رویداد',
+      details: 'جزئیات رویداد', description: 'توضیحات', address: 'نشانی', tags: 'برچسب‌ها',
+      noEvents: 'هنوز رویدادی برای نمایش وجود ندارد.', notFound: 'جزئیات رویداد در دسترس نیست.', galleryImage: 'تصویر گالری رویداد',
+      defaultImage: 'تصویر رویداد', gallery: 'گالری رویداد',
     },
-    status:{
-      1:'پرداخت شده'
+    payment: { traceNumber: 'کد پیگیری', amount: 'مبلغ', model: 'بابت', status: 'وضعیت' },
+    models: { event: 'رویداد' },
+    status: { 1: 'پرداخت‌شده', 0: 'در انتظار پرداخت' },
+    ticket: {
+      details: 'جزئیات بلیت', shortDescription: 'خلاصه', purchaseDate: 'تاریخ خرید',
+      eventDate: 'تاریخ رویداد', venue: 'محل برگزاری', venueName: 'نام', address: 'نشانی',
+      buyer: 'اطلاعات شرکت‌کننده', mobile: 'شماره همراه', email: 'ایمیل', fullDescription: 'توضیحات کامل',
+      noTicket: 'جزئیات بلیت در دسترس نیست.',
     },
-    user:{
-      login:'ورود',
-      logout:'خروج',
-      register:'ثبت نام',
-      profile:'اطلاعات کاربری',
-      tickets:'بلیط ها',
-      payments:'پرداخت ها',
-      detail:{
-        name:'نام و نام خانوادگی',
-        firstName:'نام',
-        lastName:'نام خانوادگی',
-        position:'جایگاه شغلی',
-        mobile:'تلفن همراه',
-        nationalCode:'کد ملی',
-      }
+    contact: {
+      title: 'تماس با ما', success: 'پیام شما با موفقیت ارسال شد.',
+      error: 'مشکلی پیش آمد. لطفاً دوباره تلاش کنید.', name: 'نام شما', email: 'ایمیل',
+      message: 'پیام', send: 'ارسال پیام', sending: 'در حال ارسال…',
     },
-    menu:{
-      about: 'درباره ما',
-      contact: 'ارتباط با ما',
-      blog: 'وبلاگ',
-      events: 'رویدادها',
-      resources: 'کتاب ها',
-    }
-  }
+    about: {
+      title: 'درباره گروه کاربران جاوا ایران', missionTitle: 'ماموریت IJUG',
+      p1: 'گروه کاربران جاوا ایران (IJUG) سازمانی غیرانتفاعی است که با هدف ترویج یادگیری، تبادل دانش و گفت‌وگو درباره زبان و پلتفرم جاوا در جامعه فارسی‌زبان فعالیت می‌کند.',
+      p2: 'IJUG به‌طور منظم نشست‌های ماهانه برگزار می‌کند و از علاقه‌مندان، توسعه‌دهندگان و متخصصان فناوری برای حضور و مشارکت استقبال می‌کند. این نشست‌ها فرصتی برای یادگیری، به‌اشتراک‌گذاشتن تجربه و آشنایی با تازه‌ترین پیشرفت‌های جاوا هستند.',
+      p3: 'یکی از هدف‌های اصلی ما برگزاری کنفرانس سالانه توسعه نرم‌افزار است؛ رویدادی برای تبادل دانش، گسترش ارتباطات حرفه‌ای و بررسی روندهای تازه صنعت نرم‌افزار.',
+      p4: 'برای اطلاع از فعالیت‌های ما، برنامه رویدادهای IJUG را دنبال کنید و در نشست‌های آینده همراه ما باشید.',
+      p5: 'IJUG می‌کوشد به مهندسان نرم‌افزار، فناوران و مدیران فنی جامعه فارسی‌زبان کمک کند همگام با فناوری پیش بروند و از ابزارها و روش‌های نوین توسعه نرم‌افزار بهره ببرند.',
+      p6: 'خوشحالیم که در حد توان، سهم کوچکی در رشد این جامعه پویای فناوری داریم.',
+      mission: 'ایجاد فضایی پویا برای یادگیری، تبادل تجربه و رشد حرفه‌ای توسعه‌دهندگان جاوا در جامعه فارسی‌زبان.',
+    },
+    footer: {
+      relatedLinks: 'پیوندهای مرتبط', newsletter: 'خبرنامه',
+      newsletterDescription: 'برای اطلاع از تازه‌ترین خبرها و رویدادها، ایمیل خود را وارد کنید.',
+      emailPlaceholder: 'name@example.com', saveEmail: 'عضویت در خبرنامه',
+    },
+    errors: {
+      pageNotFound: 'صفحه موردنظر پیدا نشد.', backHome: 'بازگشت به خانه',
+      requestFailed: 'انجام درخواست ممکن نشد. لطفاً دوباره تلاش کنید.',
+      unauthenticated: 'برای ادامه وارد حساب کاربری خود شوید.',
+      validation: 'لطفاً اطلاعات واردشده را بررسی کنید.', userNotFound: 'کاربر پیدا نشد.',
+      invalidOtp: 'کد تأیید نادرست است یا اعتبار آن پایان یافته است.',
+      emailTaken: 'این نشانی ایمیل قبلاً ثبت شده است.',
+      mobileTaken: 'این شماره همراه قبلاً ثبت شده است.', nationalCodeTaken: 'این کد ملی قبلاً ثبت شده است.',
+      purchaseSuccess: 'خرید شما با موفقیت انجام شد.', purchaseFailed: 'خرید انجام نشد. لطفاً دوباره تلاش کنید.',
+    },
+    pagination: { emptyPayments: 'پرداختی برای نمایش وجود ندارد.', emptyTickets: 'بلیتی برای نمایش وجود ندارد.' },
+  },
 };

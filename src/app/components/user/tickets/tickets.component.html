@@ -33,9 +33,17 @@
                       </td>
                     </tr>
                   }
+                  @empty {
+                    <tr><td colspan="5" class="py-8 text-center text-gray-500">{{ 'pagination.emptyTickets' | translate }}</td></tr>
+                  }
                   </tbody>
                 </table>
               </div>
+            }
+            @else if (loading) {
+              <p class="py-8 text-center text-gray-500">{{ 'common.loading' | translate }}</p>
+            } @else {
+              <p class="py-8 text-center text-gray-500">{{ 'errors.requestFailed' | translate }}</p>
             }
           </div>
         </div>

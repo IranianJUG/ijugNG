@@ -16,11 +16,11 @@ const LOCALIZATION_LOCAL_STORAGE_KEY = 'language';
 })
 export class TranslationService {
   // Private properties
-  private langIds: any = [];
+  private readonly langIds: string[] = [];
 
   constructor(private translate: TranslateService) {
     // add new langIds to the list
-    this.translate.addLangs(['fa','en']);
+    this.translate.addLangs(['fa', 'en']);
 
     // this language will be used as a fallback when a translation isn't found in the current language
     this.translate.setDefaultLang('fa');
@@ -33,34 +33,34 @@ export class TranslationService {
       // use setTranslation() with the third argument set to true
       // to append translations instead of replacing them
       this.translate.setTranslation(locale.lang, locale.data, true);
-      this.langIds.push(locale.lang);
+      if (!this.langIds.includes(locale.lang)) this.langIds.push(locale.lang);
     });
 
     // add new languages to the list
     this.translate.addLangs(this.langIds);
-    this.translate.use(this.getSelectedLanguage());
+    this.setLanguage(this.getSelectedLanguage());
   }
 
-  setLanguage(lang: string) {
-    if (lang) {
-      this.translate.use(this.translate.getDefaultLang());
-      this.translate.use(lang);
-      localStorage.setItem(LOCALIZATION_LOCAL_STORAGE_KEY, lang);
-      if (lang!='fa'){
-        document.dir="ltr"
-      }else {
-        document.dir="rtl"
-      }
-    }
+  setLanguage(lang: string): void {
+    const selectedLanguage = this.langIds.includes(lang) ? lang : this.translate.getDefaultLang();
+    this.translate.use(selectedLanguage);
+    localStorage.setItem(LOCALIZATION_LOCAL_STORAGE_KEY, selectedLanguage);
+
+    const root = document.documentElement;
+    root.lang = selectedLanguage;
+    root.dir = selectedLanguage === 'fa' ? 'rtl' : 'ltr';
+    const title = this.translate.instant('app.title');
+    document.title = title;
+    document.querySelector('meta[name="apple-mobile-web-app-title"]')?.setAttribute('content', title);
   }
 
   /**
    * Returns selected language
    */
-  getSelectedLanguage(): any {
-    return (
-      localStorage.getItem(LOCALIZATION_LOCAL_STORAGE_KEY) ||
-      this.translate.getDefaultLang()
-    );
+  getSelectedLanguage(): string {
+    const storedLanguage = localStorage.getItem(LOCALIZATION_LOCAL_STORAGE_KEY);
+    return storedLanguage && ['fa', 'en'].includes(storedLanguage)
+      ? storedLanguage
+      : this.translate.getDefaultLang();
   }
 }

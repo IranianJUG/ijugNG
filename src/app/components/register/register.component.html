@@ -9,90 +9,95 @@
     >
       @if (!isOTPRequesting) {
         <h2 class="text-2xl font-bold text-center text-white mb-6">
-          ثبت نام
+          {{ 'user.register' | translate }}
         </h2>
         <form [formGroup]="registerForm">
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >نام </label>
+            <label for="first_name" class="block text-gray-300 mb-2">{{ 'user.detail.firstName' | translate }}</label>
             <input
               [formControl]="registerForm.controls.first_name"
               type="text"
               id="first_name"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
+            @if (registerForm.controls.first_name.touched && registerForm.controls.first_name.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ 'auth.required' | translate }}</p>
+            }
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >نام خانوادگی </label>
+            <label for="last_name" class="block text-gray-300 mb-2">{{ 'user.detail.lastName' | translate }}</label>
             <input
               [formControl]="registerForm.controls.last_name"
               type="text"
               id="last_name"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
+            @if (registerForm.controls.last_name.touched && registerForm.controls.last_name.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ 'auth.required' | translate }}</p>
+            }
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >شماره تلفن </label>
+            <label for="phone" class="block text-gray-300 mb-2">{{ 'auth.phone' | translate }}</label>
             <input
               [formControl]="registerForm.controls.mobile"
               type="text"
+              dir="ltr"
               id="phone"
               autocomplete="off"
-              placeholder="09123456789"
+              [placeholder]="'auth.phonePlaceholder' | translate"
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
+            @if (registerForm.controls.mobile.touched && registerForm.controls.mobile.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ (registerForm.controls.mobile.hasError('required') ? 'auth.required' : 'auth.invalidPhone') | translate }}</p>
+            }
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >ایمیل </label>
+            <label for="email" class="block text-gray-300 mb-2">{{ 'auth.email' | translate }}</label>
             <input
               [formControl]="registerForm.controls.email"
               type="email"
+              dir="ltr"
               id="email"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
+            @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ (registerForm.controls.email.hasError('required') ? 'auth.required' : 'auth.invalidEmail') | translate }}</p>
+            }
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >کد ملی </label>
+            <label for="national_code" class="block text-gray-300 mb-2">{{ 'auth.nationalCode' | translate }}</label>
             <input
               [formControl]="registerForm.controls.national_code"
               type="text"
+              dir="ltr"
               id="national_code"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
+            @if (registerForm.controls.national_code.touched && registerForm.controls.national_code.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ 'auth.required' | translate }}</p>
+            }
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >جایگاه شغلی </label>
+            <label for="position" class="block text-gray-300 mb-2">{{ 'auth.position' | translate }}</label>
             <input
               [formControl]="registerForm.controls.position"
               type="text"
               id="position"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
           </div>
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >شرکت </label>
+            <label for="company" class="block text-gray-300 mb-2">{{ 'auth.company' | translate }}</label>
             <input
               [formControl]="registerForm.controls.company"
               type="text"
               id="company"
               autocomplete="off"
-              placeholder=""
               class="w-full px-4 py-2 border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
             />
           </div>
@@ -102,20 +107,20 @@
             type="button"
             class="w-full py-2 bg-indigo-600/80 text-white disabled:bg-indigo-500 rounded-lg hover:bg-indigo-800 transition"
           >
-            درخواست کد
+            {{ 'auth.requestCode' | translate }}
           </button>
         </form>
       } @else if (isOTPRequesting){
         <h2 class="text-2xl font-bold text-center text-white mb-6">
-          تایید کد ورود
+          {{ 'auth.verifyTitle' | translate }}
         </h2>
         <form [formGroup]="otpForm">
           <div class="mb-4">
-            <label for="phone" class="block text-gray-300 mb-2"
-            >کد ارسال شده
+            <label for="otp" class="block text-gray-300 mb-2">
+            {{ 'auth.sentCode' | translate }}
               @if(otpTimer==0){
                 <span class="text-xs text-gray-400" (click)="requestLogin()">
-              (کد را دریافت نکرده ام)
+              ({{ 'auth.resendCode' | translate }})
             </span>
               } @else {
                 <span class="text-xs text-gray-400">
@@ -125,14 +130,11 @@
 
             </label>
             <div class="flex items-center justify-center gap-3" dir="ltr">
-              <p-inputotp [formControl]="otpForm.controls.otp" [length]="6">
-                <ng-template pTemplate="input" let-token let-events="events">
-                  <input
-                    class="w-14 h-14 text-center text-2xl border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
-                    (input)="events.input($event)" (keydown)="events.keydown($event)" type="text" [attr.value]="token" [maxLength]="1" />
-                </ng-template>
-              </p-inputotp>
+              <app-otp-input [formControl]="otpForm.controls.otp" [label]="'auth.sentCode' | translate" />
             </div>
+            @if (otpForm.controls.otp.touched && otpForm.controls.otp.invalid) {
+              <p class="mt-1 text-sm text-red-300">{{ (otpForm.controls.otp.hasError('required') ? 'auth.required' : 'auth.invalidOtp') | translate }}</p>
+            }
           </div>
           <button
             (click)="requestLogin()"
@@ -140,7 +142,7 @@
             type="button"
             class="w-full py-2 bg-indigo-600/80 text-white disabled:bg-indigo-500 rounded-lg hover:bg-indigo-800 transition"
           >
-            ورود
+            {{ 'user.login' | translate }}
           </button>
         </form>
       }

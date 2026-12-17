@@ -1,0 +1,41 @@
+<section class="carousel" role="region" [attr.aria-label]="label()" (mouseenter)="pauseAutoplay()" (mouseleave)="resumeAutoplay()" (focusin)="pauseAutoplay()" (focusout)="resumeAutoplay()">
+  @if (canNavigate()) {
+    <button
+      type="button"
+      class="carousel-control"
+      [disabled]="!canGoBack()"
+      [attr.aria-label]="'accessibility.previous' | translate"
+      (click)="previous()"
+    ><span aria-hidden="true">‹</span></button>
+  }
+
+  <div class="carousel-viewport">
+    <div class="carousel-track" [style.--visible-count]="effectiveVisibleCount()">
+      @for (item of visibleItems(); track $index; let visibleIndex = $index) {
+        <div
+          class="carousel-slide"
+          role="group"
+          [attr.aria-roledescription]="'accessibility.slide' | translate"
+          [attr.aria-label]="'accessibility.slideNumber' | translate:{slideNumber: startIndex() + visibleIndex + 1}"
+        >
+          @if (itemTemplate(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{$implicit: item}"
+            ></ng-container>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (canNavigate()) {
+    <button
+      type="button"
+      class="carousel-control"
+      [disabled]="!canGoForward()"
+      [attr.aria-label]="'accessibility.next' | translate"
+      (click)="next()"
+    ><span aria-hidden="true">›</span></button>
+  }
+</section>

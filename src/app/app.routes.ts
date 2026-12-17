@@ -9,6 +9,8 @@ import {UserComponent} from "./components/user/user.component";
 import {TicketComponent} from "./components/user/tickets/ticket/ticket.component";
 import {TicketsComponent} from "./components/user/tickets/tickets.component";
 import {PaymentsComponent} from "./components/user/payments/payments.component";
+import {ContactUsComponent} from "./components/contact-us/contact-us.component";
+import {AboutUsComponent} from "./components/about-us/about-us.component";
 
 export const routes: Routes = [
   {
@@ -18,6 +20,14 @@ export const routes: Routes = [
   {
     path: 'events',
     component:EventsComponent,
+  },
+  {
+    path:'contact',
+    component:ContactUsComponent,
+  },
+  {
+    path:'about',
+    component:AboutUsComponent,
   },
   {
     path: 'events/:slug',

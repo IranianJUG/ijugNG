@@ -6,8 +6,8 @@
           <h2 class="font-semibold text-2xl">{{ event?.name }}</h2>
           <div class="breadcrumbs text-sm text-gray-500/70">
             <ul>
-              <li><a>خانه</a></li>
-              <li><a>رویدادها</a></li>
+              <li><a routerLink="/">{{ 'event.home' | translate }}</a></li>
+              <li><a routerLink="/events">{{ 'event.events' | translate }}</a></li>
               <li>{{ event?.name }}</li>
             </ul>
           </div>
@@ -17,12 +17,12 @@
             @if (event) {
               @if (event.hasTicket) {
               <span class="text-green-500 font-bold"
-              >بلیط این رویداد برای شما ثبت شده است</span
+              >{{ 'event.registered' | translate }}</span
               >
                 }
               @else if (isEventExpired(event.event_time)) {
                 <span class="text-red-500 font-bold"
-                >این رویداد منقضی شده است.</span
+                >{{ 'event.expired' | translate }}</span
                 >
               } @else {
                 <div class="flex flex-col font-semibold">
@@ -35,7 +35,7 @@
                   [disabled]="isBuyButtonDisabled"
                   (click)="purchase(event.id)"
                 >
-                  خرید
+                  {{ 'event.buy' | translate }}
                 </button>
               }
             }
@@ -48,12 +48,12 @@
           @if (event) {
             @if (event.hasTicket==true) {
               <span class="text-green-500 font-bold"
-              >بلیط این رویداد برای شما ثبت شده است</span
+              >{{ 'event.registered' | translate }}</span
               >
             }
             @else if (isEventExpired(event.event_time)) {
               <span class="text-red-500 font-bold"
-              >این رویداد منقضی شده است.</span
+              >{{ 'event.expired' | translate }}</span
               >
             } @else {
               <div class="flex flex-col font-semibold">
@@ -65,7 +65,7 @@
                 [disabled]="isBuyButtonDisabled"
                 (click)="purchase(event.id)"
               >
-                خرید
+                {{ 'event.buy' | translate }}
               </button>
             }
           }
@@ -74,37 +74,37 @@
     </div>
   </div>
 
+  @if (eventLoading) {
+    <p class="container mx-auto py-12 text-center text-gray-500">{{ 'common.loading' | translate }}</p>
+  } @else if (!event) {
+    <p class="container mx-auto py-12 text-center text-gray-500">{{ 'event.notFound' | translate }}</p>
+  } @else {
   <section class="mb-8">
     <div class="container mx-auto">
-      <p-carousel
-        [value]="galleryContent"
-        [numVisible]="5"
-        [numScroll]="5"
-        [circular]="false"
-        autoplayInterval="10000"
-        class="relative"
+      <app-carousel
+        [items]="galleryContent"
+        [visibleCount]="5"
+        [scrollCount]="5"
         [responsiveOptions]="responsiveOptions"
+        [label]="'event.gallery' | translate"
       >
-        <ng-template let-carousel #item>
-          <div class="w-full">
-            <div
-              class="overflow-hidden carousel-item relative w-full items-center justify-center rounded-lg shadow-lg transform transition-all duration-500 ease-in-out hover:scale-105"
-            >
-              <div
-                class="w-full h-[35rem]"
-                [innerHTML]="carousel.content"
-              ></div>
-            </div>
+        <ng-template #carouselItem let-image>
+          <div class="overflow-hidden relative w-full h-[35rem] rounded-lg shadow-lg transition-transform duration-500 ease-in-out hover:scale-105">
+            <img
+              [src]="image === 'default-image.jpg' ? image : imagePrefix + '/' + image"
+              [alt]="(image === 'default-image.jpg' ? 'event.defaultImage' : 'event.galleryImage') | translate"
+              class="h-full w-full object-cover"
+            />
           </div>
         </ng-template>
-      </p-carousel>
+      </app-carousel>
     </div>
   </section>
 
   <section class="py-10 bg-slate-100">
     <div class="container mx-auto px-4">
       <h2 class="text-center text-3xl font-semibold text-gray-800 mb-12">
-        جزئیات رویداد
+        {{ 'event.details' | translate }}
       </h2>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -112,11 +112,11 @@
           class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
         >
           <h3 class="text-2xl font-semibold text-gray-800 mb-4">
-            توضیحات ایونت
+            {{ 'event.description' | translate }}
           </h3>
           <div
             class="text-gray-600 leading-relaxed"
-            [innerHTML]="safeDescription"
+            [innerHTML]="event.description"
           ></div>
         </div>
 
@@ -124,21 +124,21 @@
           class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
         >
           <h3 class="text-2xl font-semibold text-gray-800 mb-4">
-            جزئیات ایونت
+            {{ 'event.details' | translate }}
           </h3>
           <ul class="space-y-4 text-gray-700">
             <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">آدرس:</span>
+              <span class="font-semibold text-gray-900 w-24">{{ 'event.address' | translate }}:</span>
               <span class="text-gray-600">{{ event?.location_address }}</span>
             </li>
             <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">زمان:</span>
+              <span class="font-semibold text-gray-900 w-24">{{ 'event.time' | translate }}:</span>
               <span class="text-gray-600">{{
                   event?.event_time ?? "" | persianDate
                 }}</span>
             </li>
             <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">تگ‌ها:</span>
+              <span class="font-semibold text-gray-900 w-24">{{ 'event.tags' | translate }}:</span>
               <span class="text-gray-600">{{ event?.tags?.join(", ") }}</span>
             </li>
           </ul>
@@ -149,8 +149,9 @@
 
   <section class="py-10">
     <div class="container mx-auto">
-      <h3 class="font-semibold text-xl mb-4">مکان رویداد</h3>
+      <h3 class="font-semibold text-xl mb-4">{{ 'event.location' | translate }}</h3>
       <div id="map" style="height: 400px"></div>
     </div>
   </section>
+  }
 </section>

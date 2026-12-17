@@ -1,14 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {RouterLink} from "@angular/router";
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-error-404',
-  standalone: true,
-  imports: [
-    RouterLink
-  ],
-  templateUrl: './error-404.component.html',
-  styleUrl: './error-404.component.scss'
+    selector: 'app-error-404',
+    imports: [
+        RouterLink,
+        TranslateModule
+    ],
+    templateUrl: './error-404.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './error-404.component.scss'
 })
 export class Error404Component {
 
