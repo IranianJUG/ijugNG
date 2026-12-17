@@ -26,11 +26,11 @@
           </div>
           <div class="text-center sm:text-start">
             <h2 class="text-2xl font-bold text-gray-900">{{ item.title }}</h2>
-            @if (item.version) {
+            @if (versions()[item.key]; as version) {
               <p class="mt-1">
-                <span class="version-badge" [title]="'frameworks.checkedOn' | translate: { date: checkedOn }">
+                <span class="version-badge" [title]="'frameworks.updatedOn' | translate: { date: updatedOn() }">
                   {{ 'frameworks.latestVersion' | translate }}:
-                  <bdi dir="ltr" class="font-semibold">{{ item.version }}</bdi>
+                  <bdi dir="ltr" class="font-semibold">{{ version }}</bdi>
                 </span>
               </p>
             }

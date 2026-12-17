@@ -1,10 +1,11 @@
 // Framework descriptions, adapted from IranianJUG/ijug pages/about.vue.
 // Persian text follows the original; English is a translation of it.
 //
-// Versions: latest stable releases on Maven Central / GitHub releases,
-// checked on VERSIONS_CHECKED_ON. Update them by hand when new releases ship.
+// Versions below are only a fallback. The page loads current versions from
+// environment.VERSIONS_URL (public/versions.json, refreshed weekly by
+// .github/workflows/update-framework-versions.yml). See docs/framework-versions.md.
 
-export const VERSIONS_CHECKED_ON = '2026-12-17';
+export const FALLBACK_VERSIONS_UPDATED_ON = '2026-12-17';
 
 export interface FrameworkFeature {
   name: string;

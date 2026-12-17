@@ -1,0 +1,12 @@
+{
+  "updatedOn": "2026-12-17",
+  "versions": {
+    "quarkus": "4.0.2.1",
+    "helidon": "27.0.3",
+    "spring": "7.1.1",
+    "springboot": "4.2.1",
+    "micronaut": "5.2.10",
+    "payara": "7.2026.12",
+    "omnifish": "GlassFish 8.0.5"
+  }
+}

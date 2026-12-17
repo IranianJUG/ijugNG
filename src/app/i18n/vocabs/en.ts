@@ -12,7 +12,7 @@ export const locale = {
     frameworks: {
       title: 'Frameworks', subtitle: 'Popular frameworks in the Java ecosystem',
       features: 'Key features', website: 'Official website',
-      latestVersion: 'Latest version', checkedOn: 'Checked on {{date}}',
+      latestVersion: 'Latest version', updatedOn: 'Updated on {{date}}',
     },
     specifications: {
       title: 'Specifications', subtitle: 'Jakarta EE and MicroProfile standards and specifications',
