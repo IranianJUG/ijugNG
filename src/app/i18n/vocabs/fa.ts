@@ -12,6 +12,7 @@ export const locale = {
     frameworks: {
       title: 'فریمورک‌ها', subtitle: 'آشنایی با فریمورک‌های محبوب اکوسیستم جاوا',
       features: 'ویژگی‌های کلیدی', website: 'وب‌سایت رسمی',
+      latestVersion: 'آخرین نسخه', checkedOn: 'بررسی‌شده در {{date}}',
     },
     specifications: {
       title: 'مشخصه‌ها', subtitle: 'استانداردها و مشخصه‌های Jakarta EE و MicroProfile',

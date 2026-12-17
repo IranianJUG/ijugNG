@@ -61,6 +61,41 @@
       </p>
     </div>
 
+    <!-- EE4J -->
+    @let t = ee4jText();
+    <article class="mt-10 rounded-2xl border border-gray-100 bg-white p-4 md:p-8 shadow-sm">
+      <header class="flex flex-col sm:flex-row items-center gap-6 mb-6">
+        <div class="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-slate-50">
+          <img [src]="ee4j.logo" [alt]="ee4j.title" class="max-h-20 max-w-20 object-contain" />
+        </div>
+        <div class="text-center sm:text-start">
+          <h2 class="text-2xl font-bold text-gray-900">{{ ee4j.title }}</h2>
+          <a
+            [href]="ee4j.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-block text-sm hover:underline"
+            style="color: rgb(13, 127, 155);"
+          >{{ 'frameworks.website' | translate }} ↗</a>
+        </div>
+      </header>
+
+      <p>{{ t.intro }}</p>
+
+      <ul class="mt-6 grid gap-3 md:grid-cols-2">
+        @for (feature of t.features; track feature.name) {
+          <li class="rounded-xl bg-gray-50 p-4 border-s-[3px]" style="border-color: rgb(13, 127, 155);">
+            <span class="block font-semibold text-gray-900">{{ feature.name }}</span>
+            <span class="block mt-1 text-sm text-gray-600 leading-7 text-start">{{ feature.text }}</span>
+          </li>
+        }
+      </ul>
+
+      @if (t.outro) {
+        <p class="mt-6">{{ t.outro }}</p>
+      }
+    </article>
+
   </div>
 
 </section>

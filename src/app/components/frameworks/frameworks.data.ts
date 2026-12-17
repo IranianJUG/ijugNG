@@ -1,5 +1,10 @@
 // Framework descriptions, adapted from IranianJUG/ijug pages/about.vue.
 // Persian text follows the original; English is a translation of it.
+//
+// Versions: latest stable releases on Maven Central / GitHub releases,
+// checked on VERSIONS_CHECKED_ON. Update them by hand when new releases ship.
+
+export const VERSIONS_CHECKED_ON = '2026-12-17';
 
 export interface FrameworkFeature {
   name: string;
@@ -17,62 +22,19 @@ export interface Framework {
   title: string;
   logo: string;
   url: string;
+  /** Latest stable release, e.g. '4.0.2.1' (or 'GlassFish 8.0.5' for a vendor). */
+  version?: string;
   fa: FrameworkText;
   en: FrameworkText;
 }
 
 export const FRAMEWORKS: Framework[] = [
   {
-    key: 'ee4j',
-    title: 'EE4J',
-    logo: '/frameworks/eclipse.png',
-    url: 'https://projects.eclipse.org/projects/ee4j',
-    fa: {
-      intro:
-        'EE4J یک پروژه متن باز است که توسط بنیاد Eclipse در سال ۲۰۱۷ آغاز شد و به منظور انتقال و توسعه بیشتر Java EE (Java Enterprise Edition) تحت نظارت این بنیاد است. EE4J مخفف "Eclipse Enterprise for Java" است و هدف آن توسعه و پیشرفت Java EE به عنوان یک پروژه متن باز است.',
-      features: [
-        {
-          name: 'انتقال به بنیاد Eclipse',
-          text: 'Java EE در طول سالیان زیادی توسط شرکت Sun Microsystems و سپس Oracle توسعه یافته بود، اما با ایجاد EE4J، این پروژه به بنیاد Eclipse منتقل شد تا جامعه بزرگی از توسعه‌دهندگان و شرکت‌ها بتوانند به توسعه و پیشرفت آن کمک کنند.',
-        },
-        {
-          name: 'مجموعه‌ای از پروژه‌های متن باز',
-          text: 'EE4J شامل مجموعه‌ای از پروژه‌های متن باز است که هر کدام بر روی یکی از اجزای Java EE متمرکز شده‌اند. این پروژه‌ها شامل مواردی مانند Jakarta Servlet، Jakarta Persistence (JPA)، Jakarta RESTful Web Services، و Jakarta Server Faces است.',
-        },
-        {
-          name: 'مشارکت جامعه',
-          text: 'با توجه به EE4J، توسعه‌دهندگان می‌توانند به طور فعال در توسعه و پیشرفت استانداردهای Java EE شرکت کنند، ابزارهای جدید را برای توسعه برنامه‌های مبتنی بر این استانداردها ایجاد کنند، و به ادامه و توسعه جامعه Java EE کمک کنند.',
-        },
-      ],
-      outro:
-        'EE4J نشان از تمرکز جامعه بر روی شفافیت و مشارکت در فرآیند توسعه Java EE دارد، که این امر می‌تواند به ایجاد استانداردهای بهتر و پیشرفته‌تر برای توسعه برنامه‌های Enterprise در زمینه‌هایی مانند امنیت، کارایی، و انعطاف‌پذیری کمک کند.',
-    },
-    en: {
-      intro:
-        'EE4J (Eclipse Enterprise for Java) is an open source project the Eclipse Foundation started in 2017 to take over Java EE (Java Enterprise Edition) and keep developing it in the open.',
-      features: [
-        {
-          name: 'A move to the Eclipse Foundation',
-          text: 'Java EE was developed for many years by Sun Microsystems and then Oracle. With EE4J it moved to the Eclipse Foundation, so a wide community of developers and companies can help shape it.',
-        },
-        {
-          name: 'A family of open source projects',
-          text: 'EE4J is made up of open source projects that each focus on one part of the platform, such as Jakarta Servlet, Jakarta Persistence (JPA), Jakarta RESTful Web Services and Jakarta Server Faces.',
-        },
-        {
-          name: 'Community driven',
-          text: 'Developers can take part in evolving the standards, build new tools on top of them, and help the community around enterprise Java grow.',
-        },
-      ],
-      outro:
-        'EE4J reflects the community’s focus on transparency and participation, which helps produce better standards for enterprise applications in areas like security, performance and flexibility.',
-    },
-  },
-  {
     key: 'quarkus',
     title: 'Quarkus',
     logo: '/frameworks/quarkus.png',
     url: 'https://quarkus.io/',
+    version: '4.0.2.1',
     fa: {
       intro:
         'Quarkus یک فریمورک نوآورانه برای توسعه برنامه‌های جاوا است که به طور خاص برای محیط‌های بومی ابری و میکروسرویس‌ها طراحی شده است. این فریمورک توسط Red Hat توسعه یافته و بر بهره‌وری توسعه‌دهندگان، زمان راه‌اندازی سریع، و مصرف بهینه حافظه تمرکز دارد.',
@@ -106,6 +68,7 @@ export const FRAMEWORKS: Framework[] = [
     title: 'Helidon',
     logo: '/frameworks/helidon.png',
     url: 'https://helidon.io/',
+    version: '27.0.3',
     fa: {
       intro:
         'Helidon یک فریمورک جاوا است که برای توسعه میکروسرویس‌های بومی ابری طراحی شده است. این فریمورک توسط Oracle توسعه یافته و دارای دو نسخه اصلی است: Helidon SE و Helidon MP.',
@@ -137,6 +100,7 @@ export const FRAMEWORKS: Framework[] = [
     title: 'Spring',
     logo: '/frameworks/spring.png',
     url: 'https://spring.io/projects/spring-framework',
+    version: '7.1.1',
     fa: {
       intro:
         'Spring Framework یک چارچوب جامع و پرکاربرد برای توسعه برنامه‌های جاوا است. این چارچوب به توسعه‌دهندگان کمک می‌کند تا برنامه‌های پیچیده و قوی را با بهترین شیوه‌ها و الگوهای طراحی به‌صورت مدولار و قابل نگهداری ایجاد کنند.',
@@ -172,6 +136,7 @@ export const FRAMEWORKS: Framework[] = [
     title: 'Spring Boot',
     logo: '/frameworks/springboot.png',
     url: 'https://spring.io/projects/spring-boot',
+    version: '4.2.1',
     fa: {
       intro:
         'Spring Boot یکی از پروژه‌های اصلی اکوسیستم Spring است که برای ساخت برنامه‌های مستقل و قابل اجرا با حداقل پیکربندی طراحی شده است.',
@@ -205,6 +170,7 @@ export const FRAMEWORKS: Framework[] = [
     title: 'Micronaut',
     logo: '/frameworks/micronaut.png',
     url: 'https://micronaut.io/',
+    version: '5.2.10',
     fa: {
       intro:
         'Micronaut یک فریمورک مدرن برای توسعه میکروسرویس‌ها و برنامه‌های سروری است که برای محیط‌های بومی ابری و کم‌حافظه طراحی شده است و بر عملکرد بالا، راه‌اندازی سریع، و مصرف کم حافظه تمرکز دارد.',
@@ -231,6 +197,64 @@ export const FRAMEWORKS: Framework[] = [
         { name: 'Security', text: 'Modules for authentication and authorization.' },
       ],
       outro: 'Micronaut helps developers build fast, efficient, scalable services for modern cloud environments with limited resources.',
+    },
+  },
+  {
+    key: 'payara',
+    title: 'Payara',
+    logo: '/frameworks/payara.png',
+    url: 'https://www.azul.com/products/payara-server/',
+    version: '7.2026.12',
+    fa: {
+      intro:
+        'Payara Server یک سرور برنامه متن باز و سازگار با Jakarta EE و MicroProfile است که از GlassFish منشعب شده و برای محیط‌های تولید، با به‌روزرسانی‌های منظم و پشتیبانی تجاری، توسعه داده می‌شود. Payara اکنون بخشی از شرکت Azul است.',
+      features: [
+        { name: 'سازگار با Jakarta EE و MicroProfile', text: 'پیاده‌سازی کامل مشخصه‌های Jakarta EE به همراه MicroProfile برای ساخت برنامه‌های سازمانی و میکروسرویس‌ها.' },
+        { name: 'Payara Micro', text: 'نسخه‌ای سبک که برنامه را به صورت یک فایل اجرایی کوچک و مناسب کانتینر اجرا می‌کند.' },
+        { name: 'آماده برای تولید', text: 'خوشه‌بندی، پایش، مدیریت پیکربندی و انتشار منظم وصله‌های امنیتی.' },
+        { name: 'ابری و کانتینری', text: 'اجرای ساده روی Docker و Kubernetes و پشتیبانی از محیط‌های ابری.' },
+      ],
+      outro: 'Payara گزینه‌ای محبوب برای تیم‌هایی است که می‌خواهند برنامه‌های Jakarta EE را با اطمینان در محیط تولید اجرا کنند.',
+    },
+    en: {
+      intro:
+        'Payara Server is an open source application server compatible with Jakarta EE and MicroProfile. It started as a fork of GlassFish and is built for production, with regular releases and commercial support. Payara is now part of Azul.',
+      features: [
+        { name: 'Jakarta EE and MicroProfile', text: 'Implements Jakarta EE together with MicroProfile for enterprise apps and microservices.' },
+        { name: 'Payara Micro', text: 'A lightweight edition that runs an app as a small, container-friendly executable.' },
+        { name: 'Production ready', text: 'Clustering, monitoring, configuration management and regular security patches.' },
+        { name: 'Cloud and containers', text: 'Runs easily on Docker and Kubernetes and in cloud environments.' },
+      ],
+      outro: 'Payara is a popular choice for teams that want to run Jakarta EE applications reliably in production.',
+    },
+  },
+  {
+    key: 'omnifish',
+    title: 'OmniFish',
+    logo: '/frameworks/omnifish.png',
+    url: 'https://omnifish.ee/',
+    version: 'GlassFish 8.0.5',
+    fa: {
+      intro:
+        'OmniFish شرکتی است که توسط توسعه‌دهندگان اصلی Eclipse GlassFish بنیان گذاشته شده و پشتیبانی تجاری، مشاوره و توسعه برای GlassFish و Jakarta EE ارائه می‌دهد. نسخه نمایش داده شده، آخرین نسخه پایدار Eclipse GlassFish است.',
+      features: [
+        { name: 'Eclipse GlassFish', text: 'GlassFish پیاده‌سازی مرجع و متن باز Jakarta EE است و OmniFish یکی از مشارکت‌کنندگان اصلی آن است.' },
+        { name: 'پشتیبانی تجاری', text: 'پشتیبانی سازمانی، رفع اشکال و وصله‌های امنیتی برای GlassFish در محیط تولید.' },
+        { name: 'مشارکت در Jakarta EE', text: 'عضو Jakarta EE Working Group و مشارکت فعال در توسعه مشخصه‌ها.' },
+        { name: 'پروژه‌های متن باز', text: 'مشارکت در پروژه‌های متن باز و ابزارهای اکوسیستم Jakarta EE.' },
+      ],
+      outro: 'OmniFish به سازمان‌ها کمک می‌کند تا برنامه‌های Jakarta EE را با GlassFish به شکلی پایدار و پشتیبانی‌شده اجرا کنند.',
+    },
+    en: {
+      intro:
+        'OmniFish is a company founded by core developers of Eclipse GlassFish. It offers commercial support, consulting and development for GlassFish and Jakarta EE. The version shown is the latest stable Eclipse GlassFish release.',
+      features: [
+        { name: 'Eclipse GlassFish', text: 'GlassFish is the open source compatible implementation of Jakarta EE, and OmniFish is one of its main contributors.' },
+        { name: 'Commercial support', text: 'Enterprise support, bug fixes and security patches for GlassFish in production.' },
+        { name: 'Jakarta EE contributor', text: 'A member of the Jakarta EE Working Group that actively helps develop the specifications.' },
+        { name: 'Open source projects', text: 'Contributes to open source projects and tooling across the Jakarta EE ecosystem.' },
+      ],
+      outro: 'OmniFish helps organizations run Jakarta EE applications on GlassFish in a stable, supported way.',
     },
   },
 ];

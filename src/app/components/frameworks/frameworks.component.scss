@@ -17,6 +17,17 @@ $brand: rgb(13, 127, 155);
   background: #f8fafc;
 }
 
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 9999px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.8rem;
+}
+
 .feature {
   border-inline-start: 3px solid $brand;
 }

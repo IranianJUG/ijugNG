@@ -26,6 +26,14 @@
           </div>
           <div class="text-center sm:text-start">
             <h2 class="text-2xl font-bold text-gray-900">{{ item.title }}</h2>
+            @if (item.version) {
+              <p class="mt-1">
+                <span class="version-badge" [title]="'frameworks.checkedOn' | translate: { date: checkedOn }">
+                  {{ 'frameworks.latestVersion' | translate }}:
+                  <bdi dir="ltr" class="font-semibold">{{ item.version }}</bdi>
+                </span>
+              </p>
+            }
             <a
               [href]="item.url"
               target="_blank"
