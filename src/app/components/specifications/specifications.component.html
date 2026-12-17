@@ -1,0 +1,107 @@
+<section class="max-w-6xl mx-auto px-6 py-12">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold brand-text">
+      {{ 'specifications.title' | translate }}
+    </h1>
+    <p class="mt-3 text-lg text-gray-600">
+      {{ 'specifications.subtitle' | translate }}
+    </p>
+    <div class="mt-4 flex justify-center">
+      <span class="inline-block h-1 w-24 rounded-full brand-bg"></span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div role="tablist" class="spec-tabs mx-auto mb-8" [attr.aria-label]="'specifications.title' | translate">
+    @for (family of families; track family.key) {
+      <button
+        type="button"
+        role="tab"
+        class="spec-tab"
+        [class.is-active]="activeKey() === family.key"
+        [attr.aria-selected]="activeKey() === family.key"
+        [attr.aria-controls]="'spec-panel-' + family.key"
+        [id]="'spec-tab-' + family.key"
+        (click)="selectFamily(family.key)"
+      >
+        <img [src]="family.logo" alt="" class="h-6 w-6 object-contain" />
+        {{ family.title }}
+      </button>
+    }
+  </div>
+
+  @let family = active();
+  <div role="tabpanel" [id]="'spec-panel-' + family.key" [attr.aria-labelledby]="'spec-tab-' + family.key">
+    <!-- Overview -->
+    <article class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 md:p-8 mb-8">
+      <div class="flex flex-col sm:flex-row items-center gap-6">
+        <div class="logo-box shrink-0">
+          <img [src]="family.logo" [alt]="family.title" class="max-h-24 max-w-24 object-contain" />
+        </div>
+        <div class="flex-1">
+          <h2 class="text-2xl font-bold text-gray-900 text-center sm:text-start">{{ family.title }}</h2>
+          <p class="mt-3 text-gray-700 leading-8 text-start md:text-justify">{{ text().intro }}</p>
+          @if (text().outro) {
+            <p class="mt-3 text-gray-700 leading-8 text-start md:text-justify">{{ text().outro }}</p>
+          }
+          <a
+            [href]="family.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-block text-sm brand-text hover:underline"
+          >{{ 'specifications.allOnSite' | translate }} ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Group filter -->
+    <div class="flex flex-wrap justify-center gap-2 mb-6" role="group" [attr.aria-label]="'specifications.filter' | translate">
+      @for (group of ['all'].concat(family.groups); track group) {
+        <button
+          type="button"
+          class="chip"
+          [class.is-active]="groupFilter() === group"
+          [attr.aria-pressed]="groupFilter() === group"
+          (click)="groupFilter.set($any(group))"
+        >
+          {{ 'specifications.groups.' + group | translate }}
+          <span class="chip-count">{{ countIn($any(group)) }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Specs slider -->
+    @for (key of [sliderKey()]; track key) {
+      <app-carousel
+        [items]="visibleSpecs()"
+        [visibleCount]="3"
+        [scrollCount]="3"
+        [responsiveOptions]="responsiveOptions"
+        [label]="family.title"
+      >
+        <ng-template #carouselItem let-spec>
+          <article class="spec-card h-full flex flex-col bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="badge-group">{{ 'specifications.groups.' + spec.group | translate }}</span>
+              @if (spec.version) {
+                <span class="badge-version" dir="ltr">v{{ spec.version }}</span>
+              } @else if (family.key === 'jakartaee') {
+                <span class="badge-dev">{{ 'specifications.underDevelopment' | translate }}</span>
+              }
+            </div>
+            <h3 class="font-bold text-gray-900" dir="ltr">{{ spec.title }}</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-7 flex-1">
+              {{ lang() === 'en' ? spec.summary.en : spec.summary.fa }}
+            </p>
+            <a
+              [href]="spec.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 text-sm font-medium brand-text hover:underline"
+            >{{ 'specifications.viewSpec' | translate }} ↗</a>
+          </article>
+        </ng-template>
+      </app-carousel>
+    }
+  </div>
+</section>

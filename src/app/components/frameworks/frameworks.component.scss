@@ -1,0 +1,22 @@
+$brand: rgb(13, 127, 155);
+
+.brand-text {
+  color: $brand;
+}
+
+.brand-bg {
+  background-color: $brand;
+}
+
+.logo-box {
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+}
+
+.feature {
+  border-inline-start: 3px solid $brand;
+}

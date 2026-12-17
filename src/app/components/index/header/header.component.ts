@@ -44,6 +44,14 @@ export class HeaderComponent implements OnInit {
       name: 'events',
     },
     {
+      route: '/frameworks',
+      name: 'frameworks',
+    },
+    {
+      route: '/specifications',
+      name: 'specifications',
+    },
+    {
       route: '/#',
       name: 'resources',
     },

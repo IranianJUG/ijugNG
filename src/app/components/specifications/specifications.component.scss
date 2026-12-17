@@ -1,0 +1,113 @@
+$brand: rgb(13, 127, 155);
+
+.brand-text {
+  color: $brand;
+}
+
+.brand-bg {
+  background-color: $brand;
+}
+
+.logo-box {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  border-radius: 1rem;
+  background: #f8fafc;
+}
+
+.spec-tabs {
+  display: flex;
+  width: fit-content;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: #f1f5f9;
+}
+
+.spec-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #475569;
+  transition: background-color 0.15s, color 0.15s;
+
+  &:hover {
+    color: #0f172a;
+  }
+
+  &.is-active {
+    background: #fff;
+    color: $brand;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: #475569;
+  background: #fff;
+
+  &.is-active {
+    border-color: $brand;
+    background: $brand;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $brand;
+    outline-offset: 2px;
+  }
+}
+
+.chip-count {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.spec-card {
+  border-top: 3px solid $brand;
+  min-height: 15rem;
+}
+
+%badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-group {
+  @extend %badge;
+  background: rgb(13 127 155 / 0.1);
+  color: $brand;
+}
+
+.badge-version {
+  @extend %badge;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.badge-dev {
+  @extend %badge;
+  background: #fef3c7;
+  color: #92400e;
+}
