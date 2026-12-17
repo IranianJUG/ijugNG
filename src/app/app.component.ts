@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import {IndexComponent} from "./components/index/index.component";
 import {LoadingBarModule} from "@ngx-loading-bar/core";
@@ -9,11 +9,11 @@ import {FooterComponent} from "./components/index/footer/footer.component";
 import {HeaderComponent} from "./components/index/header/header.component";
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
+    selector: 'app-root',
     imports: [RouterOutlet, IndexComponent, LoadingBarModule, FooterComponent, HeaderComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+    templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './app.component.scss'
 })
 export class AppComponent {
   constructor(private translationService:TranslationService) {

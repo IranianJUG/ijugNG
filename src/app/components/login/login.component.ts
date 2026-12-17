@@ -1,21 +1,21 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 
 import {LoginService} from '../../services/login.service';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {InputOtp} from "primeng/inputotp";
-import {PrimeTemplate} from "primeng/api";
+import { TranslateModule } from '@ngx-translate/core';
+import { OtpInputComponent } from '../../shared/components/otp-input/otp-input.component';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.scss'],
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    FormsModule,
-    InputOtp,
-    PrimeTemplate
-  ]
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [
+        ReactiveFormsModule,
+        FormsModule,
+        OtpInputComponent,
+        TranslateModule
+    ]
 })
 export class LoginComponent implements OnInit {
   @Input() isOpen: boolean = false;

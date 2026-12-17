@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ContactUsComponent } from './contact-us.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ContactUsComponent', () => {
   let component: ContactUsComponent;
@@ -8,7 +9,7 @@ describe('ContactUsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ContactUsComponent]
+      imports: [ContactUsComponent, TranslateModule.forRoot()]
     })
     .compileComponents();
 

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { jsPDF } from 'jspdf';
@@ -6,16 +6,19 @@ import { jsPDF } from 'jspdf';
 import { TicketService } from '../../../../services/ticket.service';
 import { Ticket, TicketResponse } from '../../../../interfaces/ticket';
 import { PersianDatePipe } from '../../../../pipes/persian-date.pipe';
+import { TranslateModule } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
 
 @Component({
-  selector: 'app-ticket',
-  templateUrl: './ticket.component.html',
-  styleUrl: './ticket.component.scss',
-  standalone: true,
-  imports: [PersianDatePipe],
+    selector: 'app-ticket',
+    templateUrl: './ticket.component.html',
+    styleUrl: './ticket.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [PersianDatePipe, TranslateModule]
 })
 export class TicketComponent implements OnInit {
   ticket: Ticket | null = null;
+  loading = true;
 
   constructor(
     private ticketService: TicketService,
@@ -50,7 +53,7 @@ export class TicketComponent implements OnInit {
   // }
 
   private getTicketDetails(id: number): void {
-    this.ticketService.getTicket(id).subscribe((ticket: TicketResponse) => {
+    this.ticketService.getTicket(id).pipe(finalize(() => this.loading = false)).subscribe((ticket: TicketResponse) => {
       this.ticket = ticket.data;
     });
   }

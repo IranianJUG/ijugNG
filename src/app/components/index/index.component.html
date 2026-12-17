@@ -2,7 +2,7 @@
 <section class="container mx-auto py-16 text-center flex flex-col items-center justify-center">
   <img
     src="./imgs/jug-program-logo.png"
-    alt="JUG"
+    [alt]="'app.brand' | translate"
     class="w-40 h-auto mb-6 md:w-72"
   >
 
@@ -10,11 +10,11 @@
     class="text-4xl md:text-5xl font-bold mb-3"
     style="color: rgb(13,127,155);"
   >
-    گروه کاربران جاوا
+    {{ 'home.hero' | translate }}
   </h1>
 
   <p class="text-lg text-gray-600">
-    Iranian Java User Group
+    {{ 'app.brand' | translate }}
   </p>
 </section>
 
@@ -22,12 +22,13 @@
 <!-- EVENTS -->
 <section  class="container mx-auto mt-16 px-4">
   <h2 class="font-semibold text-3xl mb-2">
-    رویدادهای <span style="color: rgb(13,127,155)">اخیر</span>
+    {{ 'home.recentEvents' | translate }}
   </h2>
 
   <p class="text-gray-600">
-    رویدادها و گردهمایی‌های اخیر و در حال برگزاری
+    {{ 'home.recentEventsDescription' | translate }}
   </p>
+  <p class="mt-6 text-gray-500">{{ 'home.noRecentEvents' | translate }}</p>
 </section>
 
 
@@ -36,20 +37,23 @@
   <div class="container mx-auto px-4">
 
     <h2 class="font-semibold text-3xl mb-2">
-      <span style="color: rgb(13,127,155)">موضوعات</span> مختلف
+      {{ 'home.topics' | translate }}
     </h2>
 
     <p class="text-gray-600 mb-6">
-      موضوعات و سرفصل‌هایی که اخیراً درباره آن‌ها صحبت شده است
+      {{ 'home.topicsDescription' | translate }}
     </p>
 
     <div class="grid grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-6">
-      @for (item of indexData.topics; track item) {
+      @for (item of indexData().topics; track item) {
         <div class="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition">
           <h3 class="font-semibold text-lg text-gray-800">
             {{ item.title }}
           </h3>
         </div>
+      }
+      @empty {
+        <p class="col-span-full text-gray-500">{{ 'home.noTopics' | translate }}</p>
       }
     </div>
 
@@ -60,15 +64,15 @@
 <!-- MENTORS -->
 <section class="container mx-auto mt-16 px-4">
   <h2 class="font-semibold text-3xl mb-2">
-    مربی‌های <span style="color: rgb(13,127,155)">اخیر</span>
+    {{ 'home.mentors' | translate }}
   </h2>
 
   <p class="text-gray-600 mb-6">
-    مربی‌هایی که در رویدادهای اخیر در خدمتشان بودیم
+    {{ 'home.mentorsDescription' | translate }}
   </p>
 
   <div class="flex gap-6 overflow-x-auto py-4">
-
+    <p class="text-gray-500">{{ 'home.noMentors' | translate }}</p>
   </div>
 </section>
 
@@ -78,11 +82,11 @@
   <div class="container mx-auto px-4">
 
     <h2 class="font-semibold text-3xl mb-2">
-      <span style="color: rgb(13,127,155)">آمارهای</span> ما
+      {{ 'home.statistics' | translate }}
     </h2>
 
     <p class="text-gray-600 mb-8">
-      آماری از رویدادها و اطلاعات دیگر گروه IJUG
+      {{ 'home.statisticsDescription' | translate }}
     </p>
 
     <div class="grid lg:grid-cols-2 gap-10 items-center">
@@ -90,7 +94,7 @@
   <!--    &lt;!&ndash; chart &ndash;&gt;
       <div class="flex justify-center">
         <div class="flex items-center justify-center rounded-xl border bg-white h-80 w-64 shadow-sm">
-          <img src="./draws/statistics.svg" alt="Chart" class="w-40">
+          <img src="./draws/statistics.svg" [alt]="'home.chart' | translate" class="w-40">
         </div>
       </div>
 
@@ -127,26 +131,27 @@
 <section class="bg-gray-50 py-12 mb-24">
   <div class="container mx-auto px-4">
 
-    <h2 class="font-semibold text-3xl mb-6">
-      اسپانسرها
+      <h2 class="font-semibold text-3xl mb-6">
+      {{ 'home.sponsors' | translate }}
     </h2>
 
-    <p-carousel
-      [value]="indexData.sponsors"
-      [numVisible]="5"
-      [numScroll]="5"
-      [circular]="false"
+    @if (indexData().sponsors.length) {
+    <app-carousel
+      [items]="indexData().sponsors"
+      [visibleCount]="5"
+      [scrollCount]="5"
       [responsiveOptions]="responsiveOptions"
-      autoplayInterval="10000"
+      [autoplayInterval]="10000"
+      [label]="'home.sponsors' | translate"
     >
 
-      <ng-template let-item #item>
+      <ng-template #carouselItem let-item>
         <div class="m-3 bg-white rounded-xl shadow-sm hover:shadow-md transition">
 
           <div class="flex justify-center items-center h-48 p-6">
             <img
               [src]="imagePrefix + item.logo"
-              alt="Sponsor"
+              [alt]="'home.sponsorLogo' | translate"
               class="max-h-32 w-auto"
             />
           </div>
@@ -160,7 +165,10 @@
         </div>
       </ng-template>
 
-    </p-carousel>
+    </app-carousel>
+    } @else {
+      <p class="text-gray-500">{{ 'home.noSponsors' | translate }}</p>
+    }
 
   </div>
 </section>

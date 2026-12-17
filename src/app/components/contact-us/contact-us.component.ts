@@ -1,15 +1,17 @@
 
-import {Component, signal, computed, inject} from '@angular/core';
+import {Component, signal, computed, inject, ChangeDetectionStrategy} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+
 
 
 @Component({
-  selector: 'app-contact-us',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './contact-us.component.html',
-  styleUrl: './contact-us.component.scss'
+    selector: 'app-contact-us',
+    imports: [ReactiveFormsModule, TranslateModule],
+    templateUrl: './contact-us.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './contact-us.component.scss'
 })
 
 export class ContactUsComponent {
@@ -28,8 +30,12 @@ export class ContactUsComponent {
     message: ['', [Validators.required, Validators.minLength(10)]],
   });
 
+  private readonly formStatus = toSignal(this.contactForm.statusChanges, {
+    initialValue: this.contactForm.status,
+  });
+
   disableSubmit = computed(() =>
-    this.loading() || this.contactForm.invalid
+    this.loading() || this.formStatus() !== 'VALID'
   );
 
   onSubmit() {

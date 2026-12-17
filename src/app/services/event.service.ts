@@ -5,7 +5,7 @@ import {
   EventInterface,
   EventResponseInterface, EventsResponseInterface
 } from "../interfaces/event";
-import {Observable} from "rxjs";
+import {Observable, of} from "rxjs";
 const API_URL = environment.API_URL+'/event/';
 
 @Injectable({
@@ -17,7 +17,8 @@ export class EventService {
   }
 
   getAll():Observable<EventsResponseInterface>{
-    return this.http.get<EventsResponseInterface>(API_URL)
+    // Temporary frontend-only response until the events backend is available.
+    return of({success: true, data: []});
   }
 
   getOne(slug: string):Observable<EventResponseInterface> {

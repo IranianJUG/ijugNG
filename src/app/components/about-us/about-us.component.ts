@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
-  selector: 'app-about-us',
-  standalone: true,
-  imports: [],
-  templateUrl: './about-us.component.html',
-  styleUrl: './about-us.component.scss'
+    selector: 'app-about-us',
+    imports: [TranslateModule],
+    templateUrl: './about-us.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './about-us.component.scss'
 })
 export class AboutUsComponent {
 

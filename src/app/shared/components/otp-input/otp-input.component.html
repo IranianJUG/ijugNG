@@ -1,0 +1,20 @@
+<div class="otp-input" role="group" [attr.aria-label]="label()" dir="ltr">
+  @for (index of slots; track index) {
+    <input
+      #digitInput
+      type="text"
+      inputmode="numeric"
+      pattern="[0-9]*"
+      maxlength="1"
+      autocomplete="one-time-code"
+      [value]="digits[index] ?? ''"
+      class="w-14 h-14 text-center text-2xl border border-gray-600 rounded-lg bg-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-slate-500"
+      [disabled]="disabled"
+      [attr.aria-label]="label() + ' ' + (index + 1)"
+      (input)="updateDigit($event, index)"
+      (keydown)="handleKeydown($event, index)"
+      (paste)="pasteCode($event)"
+      (blur)="markTouched()"
+    />
+  }
+</div>

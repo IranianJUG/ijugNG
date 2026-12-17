@@ -1,15 +1,15 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {TranslateModule} from "@ngx-translate/core";
 import {LoginService} from "../../services/login.service";
 
 @Component({
-  selector: 'app-user',
-  standalone: true,
-  imports: [
-    TranslateModule
-  ],
-  templateUrl: './user.component.html',
-  styleUrl: './user.component.scss'
+    selector: 'app-user',
+    imports: [
+        TranslateModule
+    ],
+    templateUrl: './user.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './user.component.scss'
 })
 export class UserComponent implements OnInit{
 

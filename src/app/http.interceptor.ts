@@ -1,52 +1,57 @@
-import {HttpErrorResponse, HttpInterceptorFn} from '@angular/common/http';
-import {catchError, throwError} from 'rxjs';
-import {inject} from '@angular/core';
-import {Router} from '@angular/router';
-import {TranslateService} from '@ngx-translate/core';
+import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { catchError, throwError } from 'rxjs';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+
+const backendErrorKeys: Record<string, string> = {
+  validation_errors: 'validation',
+  user_not_found: 'userNotFound',
+  otp_does_not_exist: 'invalidOtp',
+  unauthenticated: 'unauthenticated',
+  the_email_has_already_been_taken: 'emailTaken',
+  the_mobile_has_already_been_taken: 'mobileTaken',
+  the_national_code_has_already_been_taken: 'nationalCodeTaken',
+};
+
+function localizedError(translate: TranslateService, backendMessage?: unknown, fallback = 'requestFailed'): string {
+  if (typeof backendMessage === 'string') {
+    const key = backendMessage.trim().replace(/[.\s-]+/g, '_').toLowerCase();
+    const translationKey = backendErrorKeys[key];
+    if (translationKey) return translate.instant(`errors.${translationKey}`);
+  }
+  return translate.instant(`errors.${fallback}`);
+}
 
 export const httpInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const translate = inject(TranslateService);
 
   return next(req).pipe(
-    catchError((error) => {
+    catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
-        if (error.error instanceof ErrorEvent) {
-        } else {
-          let header
-          switch (error.status) {
-            case 404: // NotFound
-              router.navigateByUrl('/errors/404');
-              throw new Error('Not Found');
-              break;
-            case 400:
-              header = error.error.message.split(' ').join('_').split('.').join('');
-              const messageKey = Object.keys(error.error.data)[0];
-              const message = error.error.data[messageKey][0].split(' ').join('_').split('.').join('');
-              alert(translate.instant('errors.' + header) + '\n' + translate.instant('errors.' + message));
-              break;
-            case 401: //UnAuthorized
-              localStorage.removeItem('token');
-              localStorage.removeItem('user');
-              router.navigateByUrl('/');
-              if (error.error.message) {
-                header = error.error.message.split(' ').join('_').split('.').join('');
-              }else {
-                header = 'برای خرید بلیط رویداد ابتدا ثبت نام نمایید.'
-              }
-              alert(translate.instant('errors.' + header));
-              throw new Error('UnAuthorized');
-              break;
-            case 500:
-              header = error.error.message.split(' ').join('_').split('.').join('');
-              alert(translate.instant('errors.' + header));
-
-              break
+        const response = error.error as { message?: unknown; data?: Record<string, unknown> } | null;
+        switch (error.status) {
+          case 404:
+            void router.navigateByUrl('/errors/404');
+            break;
+          case 400: {
+            const details = response?.data && Object.values(response.data)[0];
+            const detail = Array.isArray(details) ? details[0] : response?.message;
+            alert(localizedError(translate, detail));
+            break;
           }
+          case 401:
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            void router.navigateByUrl('/');
+            alert(localizedError(translate, response?.message, 'unauthenticated'));
+            break;
+          default:
+            alert(translate.instant('errors.requestFailed'));
         }
-      } else {
       }
-      return throwError(() => new Error(error.statusText));
-    })
+      return throwError(() => error);
+    }),
   );
 };

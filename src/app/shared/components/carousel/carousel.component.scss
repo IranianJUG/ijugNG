@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.carousel-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: grid;
+  grid-template-columns: repeat(var(--visible-count), minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.carousel-slide {
+  min-width: 0;
+}
+
+.carousel-control {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: #d1d5db;
+  color: #1f2937;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-control:hover:not(:disabled) {
+  background: #9ca3af;
+}
+
+.carousel-control:focus-visible {
+  outline: 3px solid #0d7f9b;
+  outline-offset: 2px;
+}
+
+.carousel-control:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:host-context([dir='rtl']) .carousel-control span {
+  transform: rotate(180deg);
+}

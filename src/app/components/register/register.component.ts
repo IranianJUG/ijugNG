@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -6,19 +6,19 @@ import {
   Validators
 } from "@angular/forms";
 import {LoginService} from "../../services/login.service";
-import {InputOtp} from "primeng/inputotp";
-import {PrimeTemplate} from "primeng/api";
+import { TranslateModule } from '@ngx-translate/core';
+import { OtpInputComponent } from '../../shared/components/otp-input/otp-input.component';
 
 @Component({
-  selector: 'app-register',
-  standalone: true,
-  imports: [
-    ReactiveFormsModule,
-    InputOtp,
-    PrimeTemplate
-  ],
-  templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+    selector: 'app-register',
+    imports: [
+        ReactiveFormsModule,
+        OtpInputComponent,
+        TranslateModule
+    ],
+    templateUrl: './register.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './register.component.scss'
 })
 export class RegisterComponent implements OnInit {
 
@@ -121,7 +121,7 @@ export class RegisterComponent implements OnInit {
     }
     if (this.isOTPRequesting) {
       if (this.otpForm.valid) {
-        const phone = this.phoneForm.get('mobile')?.value;
+        const phone = this.phoneForm.get('phone')?.value;
         if (!phone) return;
         const otp = this.otpForm.get('otp')?.value;
         if (!otp) return;
