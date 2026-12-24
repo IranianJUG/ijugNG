@@ -81,7 +81,9 @@ export class HeaderComponent implements OnInit {
   protected openLoginModal(): void {
     this.isModalOpen = true;
   }
+  /** Opened from the sign-in dialog, which it replaces. */
   protected openRegisterModal(): void {
+    this.isModalOpen = false;
     this.isRegisterModalOpen = true;
   }
 

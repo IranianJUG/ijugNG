@@ -1,15 +1,15 @@
-<div class="w-full shadow-md">
-  <div class="container mx-auto h-20 px-4">
-    <div class="flex h-20 ...">
-      <div class="navbar bg-base-100">
+<div class="w-full">
+  <div class="container mx-auto px-4 pt-3">
+    <div>
+      <div class="glass-raised navbar px-3">
         <div class="navbar-start w-auto">
           <div class="dropdown">
-            <div tabindex="0" role="button" class="btn btn-ghost xl:hidden">
+            <div tabindex="0" role="button" class="btn btn-ghost max-sm:px-3 xl:hidden" [attr.aria-label]="'menu.open' | translate">
               <fa-icon [icon]="faHamburger" />
             </div>
             <ul
               tabindex="0"
-              class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+              class="menu menu-sm dropdown-content glass-solid z-[1] mt-3 w-52 p-2"
             >
               @for(menu of headerMenu;track menu){
               <li>
@@ -18,7 +18,7 @@
               }
             </ul>
           </div>
-          <a href="/" class="btn btn-ghost text-xl">
+          <a href="/" class="btn btn-ghost text-xl max-sm:px-1">
             <img
               src="/iduke/iduke-70.png"
               [alt]="'app.brand' | translate"
@@ -42,7 +42,7 @@
             </div>
             <ul
               tabindex="0"
-              class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+              class="dropdown-content menu glass-solid z-[1] w-52 p-2"
             >
               @for(lang of languages;track lang){
               <li>
@@ -59,9 +59,6 @@
             <fa-icon [icon]="faLock" />
             {{ "user.login" | translate }}
           </button>
-          <button (click)="openRegisterModal()" class="ms-2 btn btn-secondary">
-            {{ "user.register" | translate }}
-          </button>
           } @else {
           <div class="dropdown dropdown-end">
             <div tabindex="0" role="button" class="btn btn-secondary m-1">
@@ -69,7 +66,7 @@
             </div>
             <ul
               tabindex="0"
-              class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow"
+              class="dropdown-content menu glass-solid z-[1] w-52 p-2"
             >
               <li>
                 <span class="font-semibold text-gray-800">
@@ -110,6 +107,6 @@
   </div>
 </div>
 
-<app-login [isOpen]="isModalOpen" (close)="closeLoginModal()"> </app-login>
+<app-login [isOpen]="isModalOpen" (close)="closeLoginModal()" (register)="openRegisterModal()"> </app-login>
 <app-register [isOpen]="isRegisterModalOpen" (close)="closeRegisterModal()">
 </app-register>

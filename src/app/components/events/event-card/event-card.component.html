@@ -1,26 +1,26 @@
 @let item = event();
 <a
   [routerLink]="['/events', item.code]"
-  class="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+  class="glass-card glass-link group flex h-full flex-col p-2.5"
 >
-  <div class="relative h-48 bg-gray-100">
+  <div class="well relative h-48 overflow-hidden">
     <img
-      [src]="display.cover(item)"
+      [src]="display.cardImage(item)"
       (error)="display.usePlaceholder($event)"
       alt=""
       loading="lazy"
       class="h-full w-full"
-      [class]="item.gallery.length ? 'object-cover' : 'object-contain p-6'"
+      [class]="display.hasImage(item) ? 'object-cover' : 'object-contain p-6'"
     />
     <div class="absolute top-3 start-3 flex gap-2 text-xs">
-      <span class="rounded-full bg-white/90 px-3 py-1 text-gray-800 shadow">{{ item.eventType.name }}</span>
+      <span class="rounded-full bg-white/95 px-3 py-1 text-gray-800 shadow">{{ item.eventType.name }}</span>
       @if (display.hasEnded(item)) {
         <span class="rounded-full bg-gray-800/90 px-3 py-1 text-white shadow">{{ 'event.ended' | translate }}</span>
       }
     </div>
   </div>
 
-  <div class="flex flex-1 flex-col p-5">
+  <div class="flex flex-1 flex-col p-4">
     <h2 class="text-lg font-semibold text-gray-900"><bdi>{{ item.subject }}</bdi></h2>
     <p class="mt-2 text-sm text-gray-600">
       <bdi dir="ltr">{{ item.startDate | persianDate: 'jYYYY/jMM/jDD - HH:mm' }}</bdi>
@@ -29,7 +29,7 @@
       <p class="mt-1 text-sm text-gray-500"><bdi>{{ item.address }}</bdi></p>
     }
 
-    <dl class="mt-auto grid grid-cols-2 gap-2 border-t border-gray-100 pt-4 text-sm">
+    <dl class="mt-auto grid grid-cols-2 gap-2 pt-4 text-sm">
       <div>
         <dt class="text-gray-500">{{ 'event.price' | translate }}</dt>
         <dd class="font-semibold text-gray-900"><bdi>{{ display.price(item) }}</bdi></dd>
@@ -39,7 +39,7 @@
         <dd class="font-semibold text-gray-900"><bdi dir="ltr">{{ display.capacity(item) }}</bdi></dd>
       </div>
     </dl>
-    <span class="mt-4 text-sm font-medium group-hover:underline" style="color: rgb(13, 127, 155)">
+    <span class="mt-4 text-sm font-medium text-brand group-hover:underline">
       {{ 'event.viewDetails' | translate }}
     </span>
   </div>

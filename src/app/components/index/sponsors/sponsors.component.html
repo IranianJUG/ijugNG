@@ -1,4 +1,4 @@
-<section class="border-t border-gray-100 bg-gray-50 py-10">
+<section class="py-10">
   <div class="container mx-auto px-4">
     <h2 class="mb-6 text-center text-2xl font-semibold">{{ 'home.sponsors' | translate }}</h2>
     <app-carousel
@@ -14,7 +14,7 @@
           [href]="sponsor.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="block rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition hover:shadow-md"
+          class="glass-card block bg-white bg-none p-4"
         >
           <img [src]="sponsor.logo" [alt]="sponsor.name" class="mx-auto h-28 w-full object-contain" />
         </a>

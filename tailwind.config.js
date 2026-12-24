@@ -1,3 +1,5 @@
+const { winter } = require('daisyui/src/theming/themes');
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -6,6 +8,15 @@ module.exports = {
   theme: {
     extend: {
       colors:{
+        'brand': '#0a6379',
+        // Text greys tinted with the brand colour, dark enough to read on glass
+        'gray': {
+          '500': '#3f5762',
+          '600': '#2f4650',
+          '700': '#243b46',
+          '800': '#1a313c',
+          '900': '#102a35',
+        },
         'zeus': {
           '50': '#f5f6f0',
           '100': '#e9e9d8',
@@ -26,6 +37,17 @@ module.exports = {
     require('daisyui'),
   ],
   daisyui: {
-    themes: ["winter", "dracula"],
+    themes: [
+      {
+        winter: {
+          ...winter,
+          'secondary': '#0a6379',
+          'secondary-content': '#ffffff',
+          'base-content': '#243b46',
+          '--rounded-btn': '9999px',
+        },
+      },
+      "dracula",
+    ],
   },
 }

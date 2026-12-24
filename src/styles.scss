@@ -5,24 +5,170 @@
 @import "tailwindcss/utilities";
 @import "assets/css/fonts.css";
 
-*,
-*:hover {
-  scrollbar-color: auto;
+/*
+  Spatial UI: glass panels floating in front of the scene (app-scene).
+  Three depths: .well is pressed into a panel, .glass and .glass-card rest above the scene,
+  .glass-raised is closest to the viewer. Corners get tighter the deeper a panel is nested.
+*/
+:root {
+  --glass: linear-gradient(160deg, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.58));
+  --glass-solid: rgb(252 254 254 / 0.98);
+  --glass-blur: blur(22px) saturate(1.5);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.5);
+  --lift-1: 0 1px 2px rgb(16 62 78 / 0.08), 0 10px 24px -12px rgb(16 62 78 / 0.3);
+  --lift-2: 0 2px 4px rgb(16 62 78 / 0.08), 0 30px 56px -22px rgb(16 62 78 / 0.45);
+  --well: rgb(10 74 92 / 0.07);
+  --well-edge: inset 0 1px 3px rgb(16 62 78 / 0.16), 0 1px 0 rgb(255 255 255 / 0.8);
+  --radius-panel: 2rem;
+  --radius-card: 1.5rem;
+  --radius-inner: 1rem;
+  --brand: #0a6379;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: #fbfdfd;
+    --glass-solid: #fff;
+    --glass-blur: none;
+  }
+}
+
+html {
+  background: #d3e7ef;
+}
+
+@layer components {
+  .glass,
+  .glass-card,
+  .glass-raised {
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  .glass {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--glass-edge), var(--lift-1);
+  }
+
+  .glass-card {
+    border-radius: var(--radius-card);
+    box-shadow: var(--glass-edge), var(--lift-1);
+  }
+
+  .glass-raised {
+    border-radius: var(--radius-panel);
+    box-shadow: var(--glass-edge), var(--lift-2);
+  }
+
+  /* Menus and dialogs: they cover text, which blur alone would not hide well enough */
+  .glass-solid {
+    background: var(--glass-solid);
+    border-radius: var(--radius-card);
+    box-shadow: var(--glass-edge), var(--lift-2);
+  }
+
+  .well {
+    background: var(--well);
+    border-radius: var(--radius-inner);
+  }
+
+  .modal-scrim {
+    background: rgb(12 48 60 / 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .glass-link {
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glass-edge), var(--lift-2);
+    }
+  }
+
+  .field-input {
+    @apply w-full px-4 py-2 text-gray-900;
+    background: rgb(255 255 255 / 0.65);
+    border: 1px solid rgb(16 62 78 / 0.38);
+    border-radius: 0.875rem;
+    box-shadow: var(--well-edge);
+
+    &:focus {
+      outline: 3px solid var(--brand);
+      outline-offset: 1px;
+    }
+  }
+
+  .btn:not(.btn-ghost, .btn-secondary, :disabled) {
+    border-color: transparent;
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: var(--glass-edge), var(--lift-1);
+
+    &:hover {
+      background: #fff;
+    }
+  }
+
+  .btn:disabled {
+    background: rgb(16 62 78 / 0.14);
+    color: rgb(16 42 53 / 0.72);
+  }
+
+  .btn-secondary:not(:disabled) {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), var(--lift-1);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* On the host, so that the header stays in view for the whole page */
+app-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-link {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+@media print {
+  app-scene,
+  app-header,
+  app-sponsors,
+  app-footer {
+    display: none !important;
+  }
+
+  .glass,
+  .glass-card,
+  .glass-raised {
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
-  border-radius: 4px;
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  background-color: #fff;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #94949c;
+  background: rgb(16 62 78 / 0.45);
   border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94949c;
 }
 
 

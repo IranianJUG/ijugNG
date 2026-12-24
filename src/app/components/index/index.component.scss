@@ -1,0 +1,43 @@
+.stage {
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+
+/* Logo and Duke stand in front of the pane, which turns slightly towards the pointer */
+.stage-pane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 27rem);
+  height: 19rem;
+  transform: rotateY(calc(-12deg + var(--px, 0) * 8deg)) rotateX(calc(5deg - var(--py, 0) * 6deg));
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease-out;
+}
+
+.stage-logo {
+  width: 58%;
+  transform: translateZ(50px);
+}
+
+.stage-duke {
+  position: absolute;
+  right: -2.5rem;
+  bottom: -3rem;
+  width: 12rem;
+  transform: translateZ(110px);
+  filter: drop-shadow(0 18px 14px rgb(16 62 78 / 0.35));
+}
+
+@media (max-width: 1023px) {
+  .stage-pane {
+    height: 14rem;
+    width: min(100%, 20rem);
+  }
+
+  .stage-duke {
+    right: -0.5rem;
+    width: 8rem;
+  }
+}

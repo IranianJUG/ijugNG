@@ -35,8 +35,18 @@ export class EventDisplayService {
     return `${number.format(event.remainingCapacity)} / ${number.format(event.capacity)}`;
   }
 
+  hasImage(event: JugEvent): boolean {
+    return !!event.thumbnail || event.gallery.length > 0;
+  }
+
+  /** Image for event cards: the thumbnail, else the first gallery image. */
+  cardImage(event: JugEvent): string {
+    return this.thumbnailUrl(event) ?? this.galleryCover(event) ?? PLACEHOLDER_IMAGE;
+  }
+
+  /** Large image for the event page: the first gallery image, else the thumbnail. */
   cover(event: JugEvent): string {
-    return event.gallery.length ? this.imageUrl(event.gallery[0]) : PLACEHOLDER_IMAGE;
+    return this.galleryCover(event) ?? this.thumbnailUrl(event) ?? PLACEHOLDER_IMAGE;
   }
 
   imageUrl(image: string): string {
@@ -46,6 +56,14 @@ export class EventDisplayService {
   usePlaceholder(error: Event): void {
     const image = error.target as HTMLImageElement;
     if (!image.src.endsWith(PLACEHOLDER_IMAGE)) image.src = PLACEHOLDER_IMAGE;
+  }
+
+  private thumbnailUrl(event: JugEvent): string | null {
+    return event.thumbnail ? `${environment.EVENT_API_URL}/images/${event.thumbnail}` : null;
+  }
+
+  private galleryCover(event: JugEvent): string | null {
+    return event.gallery.length ? this.imageUrl(event.gallery[0]) : null;
   }
 
   private get locale(): string {

@@ -20,6 +20,7 @@ import { OtpInputComponent } from '../../shared/components/otp-input/otp-input.c
 export class LoginComponent implements OnInit {
   @Input() isOpen: boolean = false;
   @Output() close = new EventEmitter<void>();
+  @Output() register = new EventEmitter<void>();
 
   userToken= '';
   isOTPRequesting: boolean = false;

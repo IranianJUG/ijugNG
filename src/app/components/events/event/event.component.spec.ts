@@ -10,7 +10,7 @@ const EVENT: JugEvent = {
   id: 1, subject: 'Java 25', code: 'JUG-1', startDate: '2099-01-01T10:00:00Z', endDate: '2099-01-01T12:00:00Z',
   eventType: { id: 1, name: 'Meetup', code: 'MEETUP' }, data: null, description: '<b>Hi</b>', address: 'Tehran',
   linkGoogleMap: 'https://maps.app.goo.gl/x', price: 2500000, capacity: 100, remainingCapacity: 40,
-  gallery: ['events/a.jpg', 'https://example.com/b.jpg'], paymentEventId: 12, createdAt: '', updatedAt: '', version: 0,
+  thumbnail: null, gallery: ['events/a.jpg', 'https://example.com/b.jpg'], paymentEventId: 12, createdAt: '', updatedAt: '', version: 0,
 };
 
 describe('EventComponent', () => {

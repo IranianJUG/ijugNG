@@ -10,6 +10,7 @@ import {JugEvent} from "../../interfaces/event";
 import {EventService} from "../../services/event.service";
 import {EventCardComponent} from "../events/event-card/event-card.component";
 import { environment } from '../../../environments/environment';
+import {ParallaxDirective} from "../../shared/directives/parallax.directive";
 import {CarouselComponent, CarouselBreakpoint} from "../../shared/components/carousel/carousel.component";
 
 const imagePrefix = environment.IMAGE_URL;
@@ -21,6 +22,7 @@ const RECENT_EVENTS = 3;
     imports: [
         CarouselComponent,
         EventCardComponent,
+        ParallaxDirective,
         RouterLink,
         TranslateModule,
     ],

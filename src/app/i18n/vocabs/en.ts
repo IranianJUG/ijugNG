@@ -6,6 +6,7 @@ export const locale = {
     accessibility: { previous: 'Previous', next: 'Next', slide: 'Slide', slideNumber: 'Slide {slideNumber}', pageLabel: 'Page {page}' },
     common: { loading: 'Loading…' },
     menu: {
+      open: 'Open menu',
       about: 'About us', contact: 'Contact us', blog: 'Blog',
       events: 'Events', resources: 'Resources', frameworks: 'Frameworks', specifications: 'Specifications', tools: 'Tools',
     },
@@ -70,17 +71,18 @@ export const locale = {
       addEvent: 'Add event', save: 'Save event', saving: 'Saving…', saved: 'The event was saved.', view: 'View event',
       fixErrors: 'Please correct the marked fields.', optional: 'optional',
       main: 'Main information', when: 'Date and place', ticket: 'Tickets', more: 'Description and images',
-      typesFailed: 'Event types could not be loaded.', chooseType: 'Choose a type', newType: 'New type', addType: 'Add type',
+      typesFailed: 'Event types could not be loaded.', chooseType: 'Choose a type', newType: 'New type', addType: 'Add type', removeImage: 'Remove',
       typeName: 'Type name', typeCode: 'Type code', typeFailed: 'The type was not added. The name and code must be new, and the code may only have English letters, digits, - and _.',
       fields: {
         subject: 'Title', code: 'Code', eventTypeId: 'Event type', startDate: 'Starts', endDate: 'Ends', address: 'Address',
         linkGoogleMap: 'Google Maps link', price: 'Price (rials)', capacity: 'Capacity', paymentEventId: 'Smartis event ID',
-        description: 'Description', gallery: 'Images',
+        description: 'Description', gallery: 'Images', thumbnail: 'Thumbnail',
       },
       hints: {
         code: 'Used in the page address, such as JUG-2027-01.', dates: 'Gregorian date, in your computer’s time zone.',
         price: '0 is free. Leave empty if tickets are not on sale.', capacity: 'Leave empty for unlimited.',
         paymentEventId: 'The Buy button only works when this is set.',
+        thumbnail: 'Shown on the home and events pages. JPEG, PNG or WebP, up to 5 MB.',
         gallery: 'One https link or storage path per line, up to 20. The first is the cover.',
       },
       invalid: {
@@ -90,6 +92,7 @@ export const locale = {
         address: 'Use up to 500 characters.', linkGoogleMap: 'Enter a Google Maps link that starts with https.',
         price: 'Enter a whole number, 0 or more.', capacity: 'Enter a whole number, 0 or more.',
         paymentEventId: 'Enter a whole number, 1 or more.', description: 'Use up to 10,000 characters.',
+        thumbnail: 'Choose a JPEG, PNG or WebP image of up to 5 MB.',
         gallery: 'Enter up to 20 https links or storage paths, one per line, without spaces.',
       },
     },

@@ -33,6 +33,13 @@ export class EventService {
     return this.http.post<JugEvent>(API_URL, event, { context: ownErrors() });
   }
 
+  /** Stores an image and returns its name, to use as an event's thumbnail. The caller must show any error. */
+  uploadImage(image: Blob): Observable<{ name: string }> {
+    const body = new FormData();
+    body.append('file', image, 'thumbnail');
+    return this.http.post<{ name: string }>(environment.EVENT_API_URL + '/images', body, { context: ownErrors() });
+  }
+
   /** Up to 100 event types, by name. The caller must show any error. */
   getTypes(): Observable<PageResponse<EventType>> {
     return this.http.get<PageResponse<EventType>>(TYPES_URL, { params: { size: 100 }, context: ownErrors() });

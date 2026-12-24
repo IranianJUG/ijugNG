@@ -45,6 +45,8 @@ export interface JugEvent {
   /** Null, like remainingCapacity, means unlimited. */
   capacity: number | null;
   remainingCapacity: number | null;
+  /** Name of an image uploaded to the event API, shown on event cards. */
+  thumbnail: string | null;
   /** Full https links or storage paths; the first is the cover. */
   gallery: string[];
   /** Id in the payment system, not the id above. Tickets can only be bought when it is set. */

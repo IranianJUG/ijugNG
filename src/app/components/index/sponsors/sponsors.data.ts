@@ -1,7 +1,8 @@
 // Sponsors shown in the slideshow above the footer. Logos are in public/sponsors/.
 //
 // Names, links and logos were copied from https://ajug.org/ (Atlanta Java User Group)
-// on 2026-12-23. These are AJUG's sponsors: replace them with IJUG's own before release.
+// on 2026-12-23. Oracle was added separately.
+// The others are AJUG's sponsors: replace them with IJUG's own before release.
 
 export interface SponsorLink {
   name: string;
@@ -22,6 +23,7 @@ export const SPONSORS: SponsorLink[] = [
   { name: 'JetBrains', logo: '/sponsors/jetbrains.jpg', url: 'https://www.jetbrains.com/idea/' },
   { name: 'Microsoft', logo: '/sponsors/microsoft.jpg', url: 'https://www.microsoft.com/' },
   { name: 'Neo4j', logo: '/sponsors/neo4j.jpg', url: 'https://neo4j.com/developer/' },
+  { name: 'Oracle', logo: '/sponsors/oracle.png', url: 'https://www.oracle.com/java/' },
   { name: 'OutSystems', logo: '/sponsors/outsystems.jpg', url: 'https://outsystems.com/' },
   { name: 'Red Hat', logo: '/sponsors/redhat.png', url: 'https://developers.redhat.com/' },
   { name: 'TuxCare', logo: '/sponsors/tuxcare.jpg', url: 'https://tuxcare.com/' },

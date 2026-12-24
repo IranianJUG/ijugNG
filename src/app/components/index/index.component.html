@@ -1,26 +1,24 @@
 <!-- HERO -->
-<section class="container mx-auto py-16 text-center flex flex-col items-center justify-center">
-  <img
-    src="./imgs/jug-program-logo.png"
-    [alt]="'app.brand' | translate"
-    class="w-40 h-auto mb-6 md:w-72"
-  >
+<section class="container mx-auto grid items-center gap-12 px-4 py-14 lg:min-h-[36rem] lg:grid-cols-2">
+  <div class="text-center lg:text-start">
+    <h1 class="text-4xl font-bold leading-tight text-gray-900 md:text-6xl md:leading-tight">
+      {{ 'home.hero' | translate }}
+    </h1>
+    <p class="mt-4 text-lg text-gray-600">{{ 'app.brand' | translate }}</p>
+    <a routerLink="/events" class="btn btn-secondary mt-8">{{ 'home.allEvents' | translate }}</a>
+  </div>
 
-  <h1
-    class="text-4xl md:text-5xl font-bold mb-3"
-    style="color: rgb(13,127,155);"
-  >
-    {{ 'home.hero' | translate }}
-  </h1>
-
-  <p class="text-lg text-gray-600">
-    {{ 'app.brand' | translate }}
-  </p>
+  <div class="stage" appParallax>
+    <div class="stage-pane glass-raised">
+      <img src="./imgs/jug-program-logo.png" alt="Java User Group" class="stage-logo">
+      <img src="./iduke/iduke-256.png" alt="" class="stage-duke">
+    </div>
+  </div>
 </section>
 
 
 <!-- EVENTS -->
-<section  class="container mx-auto mt-16 px-4">
+<section class="container mx-auto mt-8 px-4">
   <h2 class="font-semibold text-3xl mb-2">
     {{ 'home.recentEvents' | translate }}
   </h2>
@@ -47,11 +45,12 @@
 </section>
 
 
+<div class="container mx-auto mb-16 mt-16 grid gap-6 px-4 lg:grid-cols-3">
 <!-- TOPICS -->
-<section style="background-color: rgb(242, 251, 253)" class=" mt-16 py-10">
-  <div class="container mx-auto px-4">
+<section class="glass p-7">
+  <div>
 
-    <h2 class="font-semibold text-3xl mb-2">
+    <h2 class="font-semibold text-2xl mb-2">
       {{ 'home.topics' | translate }}
     </h2>
 
@@ -59,9 +58,9 @@
       {{ 'home.topicsDescription' | translate }}
     </p>
 
-    <div class="grid grid-cols-4 lg:grid-cols-3 md:grid-cols-2 gap-6">
+    <div class="grid gap-3">
       @for (item of indexData().topics; track item) {
-        <div class="bg-white rounded-xl shadow-sm p-5 hover:shadow-md transition">
+        <div class="well p-4">
           <h3 class="font-semibold text-lg text-gray-800">
             {{ item.title }}
           </h3>
@@ -77,8 +76,8 @@
 
 
 <!-- MENTORS -->
-<section class="container mx-auto mt-16 px-4">
-  <h2 class="font-semibold text-3xl mb-2">
+<section class="glass p-7">
+  <h2 class="font-semibold text-2xl mb-2">
     {{ 'home.mentors' | translate }}
   </h2>
 
@@ -93,10 +92,10 @@
 
 
 <!-- STATS -->
-<section style="background-color: rgb(242, 251, 253)" class=" mt-16 py-12">
-  <div class="container mx-auto px-4">
+<section class="glass p-7">
+  <div>
 
-    <h2 class="font-semibold text-3xl mb-2">
+    <h2 class="font-semibold text-2xl mb-2">
       {{ 'home.statistics' | translate }}
     </h2>
 
@@ -141,10 +140,12 @@
   </div>
 </section>
 
+</div>
+
 
 <!-- SPONSORS: hidden while the index API sends none; app-sponsors shows the slideshow above the footer -->
 @if (indexData().sponsors.length) {
-<section class="bg-gray-50 py-12 mb-24">
+<section class="py-12 mb-24">
   <div class="container mx-auto px-4">
 
       <h2 class="font-semibold text-3xl mb-6">
@@ -161,7 +162,7 @@
     >
 
       <ng-template #carouselItem let-item>
-        <div class="m-3 bg-white rounded-xl shadow-sm hover:shadow-md transition">
+        <div class="m-3 glass-card">
 
           <div class="flex justify-center items-center h-48 p-6">
             <img

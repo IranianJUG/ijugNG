@@ -6,6 +6,7 @@ export const locale = {
     accessibility: { previous: 'قبلی', next: 'بعدی', slide: 'اسلاید', slideNumber: 'اسلاید {slideNumber}', pageLabel: 'صفحه {page}' },
     common: { loading: 'در حال بارگذاری…' },
     menu: {
+      open: 'باز کردن منو',
       about: 'درباره ما', contact: 'تماس با ما', blog: 'وبلاگ',
       events: 'رویدادها', resources: 'منابع', frameworks: 'فریمورک‌ها', specifications: 'مشخصه‌ها', tools: 'ابزارها',
     },
@@ -70,17 +71,18 @@ export const locale = {
       addEvent: 'افزودن رویداد', save: 'ذخیره رویداد', saving: 'در حال ذخیره…', saved: 'رویداد ذخیره شد.', view: 'مشاهده رویداد',
       fixErrors: 'لطفاً موارد مشخص‌شده را اصلاح کنید.', optional: 'اختیاری',
       main: 'اطلاعات اصلی', when: 'زمان و مکان', ticket: 'بلیت', more: 'توضیحات و تصاویر',
-      typesFailed: 'نوع‌های رویداد بارگذاری نشد.', chooseType: 'یک نوع انتخاب کنید', newType: 'نوع جدید', addType: 'افزودن نوع',
+      typesFailed: 'نوع‌های رویداد بارگذاری نشد.', chooseType: 'یک نوع انتخاب کنید', newType: 'نوع جدید', addType: 'افزودن نوع', removeImage: 'حذف',
       typeName: 'نام نوع', typeCode: 'کد نوع', typeFailed: 'نوع اضافه نشد. نام و کد باید تکراری نباشند و کد فقط می‌تواند حروف انگلیسی، رقم، - و _ داشته باشد.',
       fields: {
         subject: 'عنوان', code: 'کد', eventTypeId: 'نوع رویداد', startDate: 'شروع', endDate: 'پایان', address: 'نشانی',
         linkGoogleMap: 'پیوند Google Maps', price: 'مبلغ (ریال)', capacity: 'ظرفیت', paymentEventId: 'شناسه رویداد در اسمارتیس',
-        description: 'توضیحات', gallery: 'تصاویر',
+        description: 'توضیحات', gallery: 'تصاویر', thumbnail: 'تصویر کوچک',
       },
       hints: {
         code: 'در نشانی صفحه استفاده می‌شود، مانند JUG-2027-01.', dates: 'تاریخ میلادی، به وقت رایانه شما.',
         price: 'عدد 0 یعنی رایگان. اگر بلیت فروخته نمی‌شود خالی بگذارید.', capacity: 'برای ظرفیت نامحدود خالی بگذارید.',
         paymentEventId: 'دکمه خرید فقط با وارد کردن این شناسه فعال می‌شود.',
+        thumbnail: 'در صفحه اصلی و صفحه رویدادها نمایش داده می‌شود. JPEG، PNG یا WebP، حداکثر 5 مگابایت.',
         gallery: 'در هر خط یک پیوند https یا مسیر فایل، حداکثر 20 مورد. اولین تصویر، تصویر اصلی است.',
       },
       invalid: {
@@ -90,6 +92,7 @@ export const locale = {
         address: 'حداکثر 500 نویسه وارد کنید.', linkGoogleMap: 'یک پیوند معتبر Google Maps که با https شروع شود وارد کنید.',
         price: 'عددی صحیح، 0 یا بیشتر وارد کنید.', capacity: 'عددی صحیح، 0 یا بیشتر وارد کنید.',
         paymentEventId: 'عددی صحیح، 1 یا بیشتر وارد کنید.', description: 'حداکثر 10,000 نویسه وارد کنید.',
+        thumbnail: 'یک تصویر JPEG، PNG یا WebP با حجم حداکثر 5 مگابایت انتخاب کنید.',
         gallery: 'حداکثر 20 پیوند https یا مسیر فایل، هر کدام در یک خط و بدون فاصله وارد کنید.',
       },
     },
