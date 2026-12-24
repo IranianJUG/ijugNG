@@ -1,0 +1,76 @@
+<section class="max-w-6xl mx-auto px-6 py-12">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold brand-text">{{ 'tools.title' | translate }}</h1>
+    <p class="mt-3 text-lg text-gray-600">{{ 'tools.subtitle' | translate }}</p>
+    <div class="mt-4 flex justify-center">
+      <span class="inline-block h-1 w-24 rounded-full brand-bg"></span>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div role="tablist" class="tool-tabs mx-auto mb-4" [attr.aria-label]="'tools.title' | translate">
+    @for (category of categories; track category.key) {
+      <button
+        type="button"
+        role="tab"
+        class="tool-tab"
+        [class.is-active]="activeKey() === category.key"
+        [attr.aria-selected]="activeKey() === category.key"
+        [attr.aria-controls]="'tool-panel-' + category.key"
+        [id]="'tool-tab-' + category.key"
+        (click)="activeKey.set(category.key)"
+      >
+        {{ 'tools.categories.' + category.key | translate }}
+        <span class="tab-count">{{ category.tools.length }}</span>
+      </button>
+    }
+  </div>
+
+  @let category = active();
+  <p class="text-center text-gray-600 mb-8">{{ 'tools.descriptions.' + category.key | translate }}</p>
+
+  <div role="tabpanel" [id]="'tool-panel-' + category.key" [attr.aria-labelledby]="'tool-tab-' + category.key">
+    <!-- Recreated per tab so the slider starts at the first card -->
+    @for (key of [category.key]; track key) {
+      <app-carousel
+        [items]="category.tools"
+        [visibleCount]="3"
+        [scrollCount]="3"
+        [responsiveOptions]="responsiveOptions"
+        [label]="'tools.categories.' + category.key | translate"
+      >
+        <ng-template #carouselItem let-tool>
+          <article class="tool-card h-full flex flex-col bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="logo-box shrink-0">
+                <img [src]="tool.logo" [alt]="tool.title" class="max-h-14 max-w-14 object-contain" />
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-bold text-gray-900 leading-6"><bdi>{{ tool.title }}</bdi></h2>
+                <p class="text-sm text-gray-500"><bdi>{{ tool.vendor }}</bdi></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span [class]="'badge badge-' + tool.license">{{ 'tools.license.' + tool.license | translate }}</span>
+              @if (tool.jvm) {
+                <span class="badge badge-jvm">JVM: <bdi dir="ltr">{{ tool.jvm }}</bdi></span>
+              }
+            </div>
+
+            <p class="text-sm text-gray-600 leading-7 flex-1">
+              {{ lang() === 'en' ? tool.summary.en : tool.summary.fa }}
+            </p>
+
+            <a
+              [href]="tool.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-4 text-sm font-medium brand-text hover:underline"
+            >{{ 'frameworks.website' | translate }} ↗</a>
+          </article>
+        </ng-template>
+      </app-carousel>
+    }
+  </div>
+</section>

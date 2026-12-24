@@ -1,0 +1,236 @@
+<ng-template #fieldMessage let-name>
+  @if (fieldError(name); as message) {
+    <p class="error" [id]="name + '-error'">{{ message | translate }}</p>
+  }
+</ng-template>
+
+<div class="bg-gray-50">
+  <form class="container mx-auto grid max-w-3xl gap-6 px-4 py-8" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <h1 class="text-2xl font-semibold">{{ 'admin.addEvent' | translate }}</h1>
+
+    <section class="card-box">
+      <h2>{{ 'admin.main' | translate }}</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field sm:col-span-2">
+          <label for="subject">{{ 'admin.fields.subject' | translate }}</label>
+          <input
+            type="text"
+            id="subject"
+            formControlName="subject"
+            aria-describedby="subject-error"
+            [attr.aria-invalid]="!!fieldError('subject')"
+          />
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'subject' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="code">{{ 'admin.fields.code' | translate }}</label>
+          <input
+            type="text"
+            id="code"
+            formControlName="code" dir="ltr" placeholder="JUG-2027-01"
+            aria-describedby="code-error code-hint"
+            [attr.aria-invalid]="!!fieldError('code')"
+          />
+          <p class="hint" id="code-hint">{{ 'admin.hints.code' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'code' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="eventTypeId">{{ 'admin.fields.eventTypeId' | translate }}</label>
+          <div class="flex gap-2">
+            <select
+              id="eventTypeId"
+              formControlName="eventTypeId"
+              aria-describedby="eventTypeId-error"
+              [attr.aria-invalid]="!!fieldError('eventTypeId')"
+            >
+              <option [ngValue]="null" disabled>{{ 'admin.chooseType' | translate }}</option>
+              @for (type of types(); track type.id) {
+                <option [ngValue]="type.id">{{ type.name }}</option>
+              }
+            </select>
+            <button type="button" class="btn" [attr.aria-expanded]="addingType()" (click)="addingType.set(!addingType())">
+              {{ 'admin.newType' | translate }}
+            </button>
+          </div>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'eventTypeId' }" />
+          @if (typesFailed()) {
+            <p class="error" role="alert">
+              {{ 'admin.typesFailed' | translate }}
+              <button type="button" class="underline" (click)="loadTypes()">{{ 'event.retry' | translate }}</button>
+            </p>
+          }
+          @if (addingType()) {
+            <!-- Enter in these inputs adds the type instead of saving the event -->
+            <div class="mt-3 grid items-end gap-3 rounded-xl bg-gray-50 p-4 sm:grid-cols-[1fr_1fr_auto]">
+              <div>
+                <label for="typeName">{{ 'admin.typeName' | translate }}</label>
+                <input
+                  id="typeName"
+                  [formControl]="typeName"
+                  placeholder="Meetup"
+                  (keydown.enter)="$event.preventDefault(); addType()"
+                />
+              </div>
+              <div>
+                <label for="typeCode">{{ 'admin.typeCode' | translate }}</label>
+                <input
+                  id="typeCode"
+                  [formControl]="typeCode"
+                  dir="ltr"
+                  placeholder="MEETUP"
+                  (keydown.enter)="$event.preventDefault(); addType()"
+                />
+              </div>
+              <button type="button" class="btn" [disabled]="savingType()" (click)="addType()">
+                {{ 'admin.addType' | translate }}
+              </button>
+              @if (typeFailed()) {
+                <p class="error sm:col-span-3" role="alert">{{ 'admin.typeFailed' | translate }}</p>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <h2>{{ 'admin.when' | translate }}</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field">
+          <label for="startDate">{{ 'admin.fields.startDate' | translate }}</label>
+          <input
+            type="datetime-local"
+            id="startDate"
+            formControlName="startDate" dir="ltr"
+            aria-describedby="startDate-error startDate-hint"
+            [attr.aria-invalid]="!!fieldError('startDate')"
+          />
+          @if (form.controls.startDate.value; as value) {
+            <p class="hint"><bdi dir="ltr">{{ value | persianDate }}</bdi></p>
+          }
+          <p class="hint" id="startDate-hint">{{ 'admin.hints.dates' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'startDate' }" />
+        </div>
+        <div class="field">
+          <label for="endDate">{{ 'admin.fields.endDate' | translate }}</label>
+          <input
+            type="datetime-local"
+            id="endDate"
+            formControlName="endDate" dir="ltr"
+            aria-describedby="endDate-error endDate-hint"
+            [attr.aria-invalid]="!!fieldError('endDate')"
+          />
+          @if (form.controls.endDate.value; as value) {
+            <p class="hint"><bdi dir="ltr">{{ value | persianDate }}</bdi></p>
+          }
+          <p class="hint" id="endDate-hint">{{ 'admin.hints.dates' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'endDate' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="address">{{ 'admin.fields.address' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <input
+            type="text"
+            id="address"
+            formControlName="address"
+            aria-describedby="address-error"
+            [attr.aria-invalid]="!!fieldError('address')"
+          />
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'address' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="linkGoogleMap">{{ 'admin.fields.linkGoogleMap' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <input
+            type="url"
+            id="linkGoogleMap"
+            formControlName="linkGoogleMap" dir="ltr" placeholder="https://maps.app.goo.gl/…"
+            aria-describedby="linkGoogleMap-error"
+            [attr.aria-invalid]="!!fieldError('linkGoogleMap')"
+          />
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'linkGoogleMap' }" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <h2>{{ 'admin.ticket' | translate }}</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field">
+          <label for="price">{{ 'admin.fields.price' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <input
+            type="number"
+            id="price"
+            formControlName="price" dir="ltr" min="0"
+            aria-describedby="price-error price-hint"
+            [attr.aria-invalid]="!!fieldError('price')"
+          />
+          <p class="hint" id="price-hint">{{ 'admin.hints.price' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'price' }" />
+        </div>
+        <div class="field">
+          <label for="capacity">{{ 'admin.fields.capacity' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <input
+            type="number"
+            id="capacity"
+            formControlName="capacity" dir="ltr" min="0"
+            aria-describedby="capacity-error capacity-hint"
+            [attr.aria-invalid]="!!fieldError('capacity')"
+          />
+          <p class="hint" id="capacity-hint">{{ 'admin.hints.capacity' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'capacity' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="paymentEventId">{{ 'admin.fields.paymentEventId' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <input
+            type="number"
+            id="paymentEventId"
+            formControlName="paymentEventId" dir="ltr" min="1"
+            aria-describedby="paymentEventId-error paymentEventId-hint"
+            [attr.aria-invalid]="!!fieldError('paymentEventId')"
+          />
+          <p class="hint" id="paymentEventId-hint">{{ 'admin.hints.paymentEventId' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'paymentEventId' }" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <h2>{{ 'admin.more' | translate }}</h2>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div class="field sm:col-span-2">
+          <label for="description">{{ 'admin.fields.description' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <textarea
+            id="description"
+            formControlName="description" rows="6"
+            aria-describedby="description-error"
+            [attr.aria-invalid]="!!fieldError('description')"
+          ></textarea>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'description' }" />
+        </div>
+        <div class="field sm:col-span-2">
+          <label for="gallery">{{ 'admin.fields.gallery' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
+          <textarea
+            id="gallery"
+            formControlName="gallery" dir="ltr" rows="4"
+            aria-describedby="gallery-error gallery-hint"
+            [attr.aria-invalid]="!!fieldError('gallery')"
+          ></textarea>
+          <p class="hint" id="gallery-hint">{{ 'admin.hints.gallery' | translate }}</p>
+          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'gallery' }" />
+        </div>
+      </div>
+    </section>
+
+    @if (error(); as message) {
+      <p class="rounded border border-red-300 bg-red-100 p-3 text-red-800" role="alert">{{ message | translate }}</p>
+    }
+    @if (saved(); as event) {
+      <p class="rounded border border-green-300 bg-green-100 p-3 text-green-800" role="status">
+        {{ 'admin.saved' | translate }}
+        <a class="underline" [routerLink]="['/events', event.code]">{{ 'admin.view' | translate }}</a>
+      </p>
+    }
+    <button type="submit" class="btn btn-secondary" [disabled]="saving()">
+      {{ (saving() ? 'admin.saving' : 'admin.save') | translate }}
+    </button>
+  </form>
+</div>
