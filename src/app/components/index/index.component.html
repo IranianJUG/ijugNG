@@ -28,7 +28,22 @@
   <p class="text-gray-600">
     {{ 'home.recentEventsDescription' | translate }}
   </p>
-  <p class="mt-6 text-gray-500">{{ 'home.noRecentEvents' | translate }}</p>
+
+  @let events = recentEvents();
+  @if (events?.length) {
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of events; track item.id) {
+        <app-event-card [event]="item" />
+      }
+    </div>
+    <div class="mt-8 text-center">
+      <a routerLink="/events" class="btn">{{ 'home.allEvents' | translate }}</a>
+    </div>
+  } @else {
+    <p class="mt-6 text-gray-500" role="status">
+      {{ (events === undefined ? 'common.loading' : events === null ? 'errors.requestFailed' : 'home.noRecentEvents') | translate }}
+    </p>
+  }
 </section>
 
 
@@ -127,7 +142,8 @@
 </section>
 
 
-<!-- SPONSORS -->
+<!-- SPONSORS: hidden while the index API sends none; app-sponsors shows the slideshow above the footer -->
+@if (indexData().sponsors.length) {
 <section class="bg-gray-50 py-12 mb-24">
   <div class="container mx-auto px-4">
 
@@ -135,7 +151,6 @@
       {{ 'home.sponsors' | translate }}
     </h2>
 
-    @if (indexData().sponsors.length) {
     <app-carousel
       [items]="indexData().sponsors"
       [visibleCount]="5"
@@ -166,9 +181,7 @@
       </ng-template>
 
     </app-carousel>
-    } @else {
-      <p class="text-gray-500">{{ 'home.noSponsors' | translate }}</p>
-    }
 
   </div>
 </section>
+}

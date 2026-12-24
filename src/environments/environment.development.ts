@@ -1,6 +1,8 @@
 
 export const environment = {
   API_URL :"/api",
+  // Quarkus event API; src/proxy.conf.js forwards it to the local backend
+  EVENT_API_URL: "/api/v1",
   APP_VERSION: "0.0.1",
   APP_THEME: "winter",
   TOKEN_STORAGE_KEY: "userToken",

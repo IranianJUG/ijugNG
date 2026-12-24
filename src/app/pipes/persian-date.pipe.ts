@@ -15,7 +15,9 @@ export class PersianDatePipe implements PipeTransform {
 
     const isPersian = this.translate.currentLang === 'fa';
     const localizedFormat = isPersian ? format : format.replace(/j(?=[YMD])/g, '');
-    const parsedDate = moment(value, ['YYYY-MM-DD HH:mm:ss', moment.ISO_8601], true);
+    // Accepts ISO 8601 (event API) and 'YYYY-MM-DD HH:mm:ss' (older API). jalali-moment cannot
+    // parse ISO strings with a time zone itself, so the browser does it.
+    const parsedDate = moment(new Date(value.replace(' ', 'T')));
     return parsedDate.isValid()
       ? parsedDate.locale(isPersian ? 'fa' : 'en').format(localizedFormat)
       : value;

@@ -52,6 +52,10 @@ export class HeaderComponent implements OnInit {
       name: 'specifications',
     },
     {
+      route: '/tools',
+      name: 'tools',
+    },
+    {
       route: '/#',
       name: 'resources',
     },

@@ -7,12 +7,22 @@ export const locale = {
     common: { loading: 'در حال بارگذاری…' },
     menu: {
       about: 'درباره ما', contact: 'تماس با ما', blog: 'وبلاگ',
-      events: 'رویدادها', resources: 'منابع', frameworks: 'فریمورک‌ها', specifications: 'مشخصه‌ها',
+      events: 'رویدادها', resources: 'منابع', frameworks: 'فریمورک‌ها', specifications: 'مشخصه‌ها', tools: 'ابزارها',
     },
     frameworks: {
       title: 'فریمورک‌ها', subtitle: 'آشنایی با فریمورک‌های محبوب اکوسیستم جاوا',
       features: 'ویژگی‌های کلیدی', website: 'وب‌سایت رسمی',
       latestVersion: 'آخرین نسخه', updatedOn: 'به‌روزرسانی در {{date}}',
+    },
+    tools: {
+      title: 'ابزارها', subtitle: 'ابزارهای اصلی توسعه و اجرای برنامه‌های جاوا',
+      categories: { ide: 'محیط توسعه (IDE)', jdk: 'JDK', server: 'وب‌سرور' },
+      descriptions: {
+        ide: 'محیط‌های توسعه یکپارچه برای نوشتن، دیباگ و ری‌فکتور کد جاوا.',
+        jdk: 'پیاده‌سازی‌ها و توزیع‌های مختلف JDK؛ بیشتر آن‌ها بر پایه OpenJDK ساخته شده‌اند و تفاوتشان در JVM، پشتیبانی و مجوز است.',
+        server: 'وب‌سرورها، کانتینرهای Servlet و سرورهای برنامه برای اجرای برنامه‌های وب و Jakarta EE.',
+      },
+      license: { open: 'متن باز', free: 'رایگان', freemium: 'رایگان + نسخه تجاری', commercial: 'تجاری' },
     },
     specifications: {
       title: 'مشخصه‌ها', subtitle: 'استانداردها و مشخصه‌های Jakarta EE و MicroProfile',
@@ -21,7 +31,7 @@ export const locale = {
       groups: { all: 'همه', profile: 'پلتفرم و پروفایل‌ها', coreprofile: 'Core Profile', webprofile: 'Web Profile', platform: 'Platform', standalone: 'مستقل' },
     },
     home: {
-      hero: 'انجمن کاربران جاوا ایران', recentEvents: 'رویدادهای اخیر',
+      hero: 'انجمن کاربران جاوا ایران', recentEvents: 'رویدادهای اخیر', allEvents: 'همه رویدادها',
       recentEventsDescription: 'رویدادها و گردهمایی‌های اخیر و پیش رو',
       noRecentEvents: 'هنوز رویداد تازه‌ای برای نمایش وجود ندارد.',
       topics: 'موضوعات', topicsDescription: 'موضوعات و سرفصل‌هایی که اخیراً درباره آن‌ها گفت‌وگو شده است',
@@ -53,6 +63,35 @@ export const locale = {
       details: 'جزئیات رویداد', description: 'توضیحات', address: 'نشانی', tags: 'برچسب‌ها',
       noEvents: 'هنوز رویدادی برای نمایش وجود ندارد.', notFound: 'جزئیات رویداد در دسترس نیست.', galleryImage: 'تصویر گالری رویداد',
       defaultImage: 'تصویر رویداد', gallery: 'گالری رویداد',
+      loadMore: 'نمایش بیشتر', retry: 'تلاش دوباره', starts: 'شروع', ends: 'پایان',
+      openMap: 'مشاهده در Google Maps', ended: 'برگزار شده', notOnSale: 'فروش بلیت فعال نیست', tickets: 'بلیت', viewDetails: 'مشاهده جزئیات',
+    },
+    admin: {
+      addEvent: 'افزودن رویداد', save: 'ذخیره رویداد', saving: 'در حال ذخیره…', saved: 'رویداد ذخیره شد.', view: 'مشاهده رویداد',
+      fixErrors: 'لطفاً موارد مشخص‌شده را اصلاح کنید.', optional: 'اختیاری',
+      main: 'اطلاعات اصلی', when: 'زمان و مکان', ticket: 'بلیت', more: 'توضیحات و تصاویر',
+      typesFailed: 'نوع‌های رویداد بارگذاری نشد.', chooseType: 'یک نوع انتخاب کنید', newType: 'نوع جدید', addType: 'افزودن نوع',
+      typeName: 'نام نوع', typeCode: 'کد نوع', typeFailed: 'نوع اضافه نشد. نام و کد باید تکراری نباشند و کد فقط می‌تواند حروف انگلیسی، رقم، - و _ داشته باشد.',
+      fields: {
+        subject: 'عنوان', code: 'کد', eventTypeId: 'نوع رویداد', startDate: 'شروع', endDate: 'پایان', address: 'نشانی',
+        linkGoogleMap: 'پیوند Google Maps', price: 'مبلغ (ریال)', capacity: 'ظرفیت', paymentEventId: 'شناسه رویداد در اسمارتیس',
+        description: 'توضیحات', gallery: 'تصاویر',
+      },
+      hints: {
+        code: 'در نشانی صفحه استفاده می‌شود، مانند JUG-2027-01.', dates: 'تاریخ میلادی، به وقت رایانه شما.',
+        price: 'عدد 0 یعنی رایگان. اگر بلیت فروخته نمی‌شود خالی بگذارید.', capacity: 'برای ظرفیت نامحدود خالی بگذارید.',
+        paymentEventId: 'دکمه خرید فقط با وارد کردن این شناسه فعال می‌شود.',
+        gallery: 'در هر خط یک پیوند https یا مسیر فایل، حداکثر 20 مورد. اولین تصویر، تصویر اصلی است.',
+      },
+      invalid: {
+        subject: 'عنوانی حداکثر 255 نویسه‌ای وارد کنید.', code: 'فقط حروف انگلیسی و رقم، با یک - یا _ میان آن‌ها.',
+        codeTaken: 'رویداد دیگری از این کد استفاده می‌کند.', eventTypeId: 'نوع رویداد را انتخاب کنید.',
+        startDate: 'تاریخ و ساعت شروع را وارد کنید.', endDate: 'زمان پایان را وارد کنید؛ نباید پیش از شروع باشد.',
+        address: 'حداکثر 500 نویسه وارد کنید.', linkGoogleMap: 'یک پیوند معتبر Google Maps که با https شروع شود وارد کنید.',
+        price: 'عددی صحیح، 0 یا بیشتر وارد کنید.', capacity: 'عددی صحیح، 0 یا بیشتر وارد کنید.',
+        paymentEventId: 'عددی صحیح، 1 یا بیشتر وارد کنید.', description: 'حداکثر 10,000 نویسه وارد کنید.',
+        gallery: 'حداکثر 20 پیوند https یا مسیر فایل، هر کدام در یک خط و بدون فاصله وارد کنید.',
+      },
     },
     payment: { traceNumber: 'کد پیگیری', amount: 'مبلغ', model: 'بابت', status: 'وضعیت' },
     models: { event: 'رویداد' },

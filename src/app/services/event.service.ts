@@ -1,36 +1,50 @@
-import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import {environment} from "../../environments/environment";
-import {
-  EventInterface,
-  EventResponseInterface, EventsResponseInterface
-} from "../interfaces/event";
-import {Observable, of} from "rxjs";
-const API_URL = environment.API_URL+'/event/';
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { HANDLES_OWN_ERRORS } from '../http.interceptor';
+import { EventType, JugEvent, NewEvent, PageResponse, PurchaseResponse } from '../interfaces/event';
+
+const API_URL = environment.EVENT_API_URL + '/events';
+const TYPES_URL = environment.EVENT_API_URL + '/event-types';
+
+const ownErrors = () => new HttpContext().set(HANDLES_OWN_ERRORS, true);
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class EventService {
+  private readonly http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {
+  /** One page of events, latest start date first. The caller must show any error. */
+  getPage(page: number, size: number): Observable<PageResponse<JugEvent>> {
+    return this.http.get<PageResponse<JugEvent>>(API_URL, {
+      params: { page, size, sort: '-startDate' },
+      context: ownErrors(),
+    });
   }
 
-  getAll():Observable<EventsResponseInterface>{
-    // Temporary frontend-only response until the events backend is available.
-    return of({success: true, data: []});
+  getByCode(code: string): Observable<JugEvent> {
+    return this.http.get<JugEvent>(`${API_URL}/code/${encodeURIComponent(code)}`);
   }
 
-  getOne(slug: string):Observable<EventResponseInterface> {
-    return this.http.get<EventResponseInterface>(API_URL+slug)
+  /** The caller must show any error. */
+  create(event: NewEvent): Observable<JugEvent> {
+    return this.http.post<JugEvent>(API_URL, event, { context: ownErrors() });
   }
 
-  storeEvent(event:EventInterface){
-    return this.http.post(API_URL,event)
+  /** Up to 100 event types, by name. The caller must show any error. */
+  getTypes(): Observable<PageResponse<EventType>> {
+    return this.http.get<PageResponse<EventType>>(TYPES_URL, { params: { size: 100 }, context: ownErrors() });
   }
 
-  updateEvent(id:number,event:EventInterface){
-    return this.http.put<Event>(API_URL+id,event)
+  /** The caller must show any error. */
+  createType(type: Omit<EventType, 'id'>): Observable<EventType> {
+    return this.http.post<EventType>(TYPES_URL, type, { context: ownErrors() });
   }
 
+  /** Buys one ticket through the older API, which still handles payments. */
+  buyTicket(paymentEventId: number): Observable<PurchaseResponse> {
+    return this.http.get<PurchaseResponse>(`${environment.API_URL}/smartis/event/${paymentEventId}/1`);
+  }
 }

@@ -1,8 +1,11 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { catchError, throwError } from 'rxjs';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
+
+/** Set on requests whose caller shows errors itself: no alert, and no jump to another page. */
+export const HANDLES_OWN_ERRORS = new HttpContextToken<boolean>(() => false);
 
 const backendErrorKeys: Record<string, string> = {
   validation_errors: 'validation',
@@ -24,6 +27,8 @@ function localizedError(translate: TranslateService, backendMessage?: unknown, f
 }
 
 export const httpInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.context.get(HANDLES_OWN_ERRORS)) return next(req);
+
   const router = inject(Router);
   const translate = inject(TranslateService);
 

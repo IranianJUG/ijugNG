@@ -6,11 +6,12 @@ import {TranslationService} from "./i18n";
 import { locale as enLang } from "./i18n/vocabs/en"
 import { locale as faLang } from "./i18n/vocabs/fa"
 import {FooterComponent} from "./components/index/footer/footer.component";
+import {SponsorsComponent} from "./components/index/sponsors/sponsors.component";
 import {HeaderComponent} from "./components/index/header/header.component";
 
 @Component({
     selector: 'app-root',
-    imports: [RouterOutlet, IndexComponent, LoadingBarModule, FooterComponent, HeaderComponent],
+    imports: [RouterOutlet, IndexComponent, LoadingBarModule, FooterComponent, HeaderComponent, SponsorsComponent],
     templateUrl: './app.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'

@@ -7,12 +7,22 @@ export const locale = {
     common: { loading: 'Loading…' },
     menu: {
       about: 'About us', contact: 'Contact us', blog: 'Blog',
-      events: 'Events', resources: 'Resources', frameworks: 'Frameworks', specifications: 'Specifications',
+      events: 'Events', resources: 'Resources', frameworks: 'Frameworks', specifications: 'Specifications', tools: 'Tools',
     },
     frameworks: {
       title: 'Frameworks', subtitle: 'Popular frameworks in the Java ecosystem',
       features: 'Key features', website: 'Official website',
       latestVersion: 'Latest version', updatedOn: 'Updated on {{date}}',
+    },
+    tools: {
+      title: 'Tools', subtitle: 'Core tools for building and running Java applications',
+      categories: { ide: 'IDE', jdk: 'JDK', server: 'Web server' },
+      descriptions: {
+        ide: 'Integrated development environments for writing, debugging and refactoring Java code.',
+        jdk: 'Different JDK implementations and distributions. Most are built on OpenJDK and differ in their JVM, support and license.',
+        server: 'Web servers, servlet containers and application servers for running web and Jakarta EE applications.',
+      },
+      license: { open: 'Open source', free: 'Free', freemium: 'Free + paid edition', commercial: 'Commercial' },
     },
     specifications: {
       title: 'Specifications', subtitle: 'Jakarta EE and MicroProfile standards and specifications',
@@ -21,7 +31,7 @@ export const locale = {
       groups: { all: 'All', profile: 'Platform & profiles', coreprofile: 'Core Profile', webprofile: 'Web Profile', platform: 'Platform', standalone: 'Standalone' },
     },
     home: {
-      hero: 'Iranian Java User Group', recentEvents: 'Recent events',
+      hero: 'Iranian Java User Group', recentEvents: 'Recent events', allEvents: 'All events',
       recentEventsDescription: 'Recent and upcoming events and meetups',
       noRecentEvents: 'There are no recent events to display yet.',
       topics: 'Topics', topicsDescription: 'Topics and subjects discussed recently',
@@ -53,6 +63,35 @@ export const locale = {
       details: 'Event details', description: 'Description', address: 'Address', tags: 'Tags',
       noEvents: 'There are no events to display yet.', notFound: 'Event details are unavailable.', galleryImage: 'Event gallery image',
       defaultImage: 'Event image', gallery: 'Event gallery',
+      loadMore: 'Show more', retry: 'Try again', starts: 'Starts', ends: 'Ends',
+      openMap: 'Open in Google Maps', ended: 'Ended', notOnSale: 'Not on sale', tickets: 'Tickets', viewDetails: 'View details',
+    },
+    admin: {
+      addEvent: 'Add event', save: 'Save event', saving: 'Saving…', saved: 'The event was saved.', view: 'View event',
+      fixErrors: 'Please correct the marked fields.', optional: 'optional',
+      main: 'Main information', when: 'Date and place', ticket: 'Tickets', more: 'Description and images',
+      typesFailed: 'Event types could not be loaded.', chooseType: 'Choose a type', newType: 'New type', addType: 'Add type',
+      typeName: 'Type name', typeCode: 'Type code', typeFailed: 'The type was not added. The name and code must be new, and the code may only have English letters, digits, - and _.',
+      fields: {
+        subject: 'Title', code: 'Code', eventTypeId: 'Event type', startDate: 'Starts', endDate: 'Ends', address: 'Address',
+        linkGoogleMap: 'Google Maps link', price: 'Price (rials)', capacity: 'Capacity', paymentEventId: 'Smartis event ID',
+        description: 'Description', gallery: 'Images',
+      },
+      hints: {
+        code: 'Used in the page address, such as JUG-2027-01.', dates: 'Gregorian date, in your computer’s time zone.',
+        price: '0 is free. Leave empty if tickets are not on sale.', capacity: 'Leave empty for unlimited.',
+        paymentEventId: 'The Buy button only works when this is set.',
+        gallery: 'One https link or storage path per line, up to 20. The first is the cover.',
+      },
+      invalid: {
+        subject: 'Enter a title of up to 255 characters.', code: 'Use only English letters and digits, separated by a single - or _.',
+        codeTaken: 'Another event already uses this code.', eventTypeId: 'Choose an event type.',
+        startDate: 'Enter the start date and time.', endDate: 'Enter an end that is not before the start.',
+        address: 'Use up to 500 characters.', linkGoogleMap: 'Enter a Google Maps link that starts with https.',
+        price: 'Enter a whole number, 0 or more.', capacity: 'Enter a whole number, 0 or more.',
+        paymentEventId: 'Enter a whole number, 1 or more.', description: 'Use up to 10,000 characters.',
+        gallery: 'Enter up to 20 https links or storage paths, one per line, without spaces.',
+      },
     },
     payment: { traceNumber: 'Reference number', amount: 'Amount', model: 'Reason', status: 'Status' },
     models: { event: 'Event' },

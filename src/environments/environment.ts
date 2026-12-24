@@ -1,5 +1,7 @@
 export const environment = {
   API_URL :"https://api.awscloud.ir/api",
+  // Quarkus event API; it must be deployed at this address before the site goes live
+  EVENT_API_URL: "https://api.awscloud.ir/api/v1",
   APP_VERSION: "0.0.1",
   APP_THEME: "winter",
   TOKEN_STORAGE_KEY: "userToken",

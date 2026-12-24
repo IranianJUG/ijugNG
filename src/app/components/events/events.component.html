@@ -1,5 +1,5 @@
-<div class="container mx-auto mt-10 min-h-[30rem]">
-  <h2 class="font-semibold text-2xl">{{ 'event.events' | translate }}</h2>
+<div class="container mx-auto mt-10 mb-16 px-4 min-h-[30rem]">
+  <h1 class="font-semibold text-2xl">{{ 'event.events' | translate }}</h1>
   <div class="breadcrumbs text-sm text-gray-500/70">
     <ul>
       <li><a routerLink="/">{{ 'event.home' | translate }}</a></li>
@@ -7,32 +7,24 @@
     </ul>
   </div>
 
-  <div class="grid grid-cols-4 max-md:grid-cols-3 max-sm:grid-cols-2 mt-10">
-    @for (item of events(); track item) {
-    <a [routerLink]="[item.slug]">
-      <div
-        class="carousel-item m-2 bg-gray-100 rounded-xl flex-col transform hover:shadow-lg"
-      >
-        <div
-          class="flex justify-center rounded-t-xl items-center px-4 py-5 sm:p-6 bg-secondary h-52"
-        >
-          <img
-            [src]="imagePrefix + item.image"
-            [alt]="item.name"
-            class="h-52"
-          />
-        </div>
-        <div class="pt-4 pb-2 px-2">
-          <!--Footer-->
-          <p class="font-semibold">{{ item.name }}</p>
-          <p class="pt-2 text-gray-400" dir="auto">
-            {{ item.event_time | persianDate : "jYYYY/jMM/jDD - HH:mm" }}
-          </p>
-        </div>
-      </div>
-    </a>
-    } @empty {
-      <p class="col-span-full py-12 text-center text-gray-500">{{ 'event.noEvents' | translate }}</p>
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-10">
+    @for (item of events(); track item.id) {
+      <app-event-card [event]="item" />
     }
   </div>
+
+  @if (loading()) {
+    <p class="py-12 text-center text-gray-500" role="status">{{ 'common.loading' | translate }}</p>
+  } @else if (failed()) {
+    <div class="py-12 text-center text-gray-500" role="alert">
+      <p>{{ 'errors.requestFailed' | translate }}</p>
+      <button type="button" class="btn mt-4" (click)="loadMore()">{{ 'event.retry' | translate }}</button>
+    </div>
+  } @else if (!events().length) {
+    <p class="py-12 text-center text-gray-500">{{ 'event.noEvents' | translate }}</p>
+  } @else if (hasMore()) {
+    <div class="mt-10 text-center">
+      <button type="button" class="btn" (click)="loadMore()">{{ 'event.loadMore' | translate }}</button>
+    </div>
+  }
 </div>

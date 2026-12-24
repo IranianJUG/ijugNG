@@ -13,6 +13,7 @@ import {ContactUsComponent} from "./components/contact-us/contact-us.component";
 import {AboutUsComponent} from "./components/about-us/about-us.component";
 import {FrameworksComponent} from "./components/frameworks/frameworks.component";
 import {SpecificationsComponent} from "./components/specifications/specifications.component";
+import {ToolsComponent} from "./components/tools/tools.component";
 
 export const routes: Routes = [
   {
@@ -40,7 +41,11 @@ export const routes: Routes = [
     component:SpecificationsComponent,
   },
   {
-    path: 'events/:slug',
+    path:'tools',
+    component:ToolsComponent,
+  },
+  {
+    path: 'events/:code',
     component: EventComponent
   },
   {
@@ -73,6 +78,11 @@ export const routes: Routes = [
         ]
       }
     ]
+  },
+  {
+    // Not protected: neither this site nor the event API has admin accounts yet.
+    path: 'admin/events/new',
+    loadComponent: () => import('./components/admin/add-event/add-event.component').then((m) => m.AddEventComponent),
   },
   {
     path: 'errors',

@@ -1,157 +1,106 @@
-<section class="">
-  <div class="bg-zeus-300/60">
-    <div class="container mx-auto p-8 mb-6">
-      <div class="flex justify-between">
-        <div class="flex flex-col items-center">
-          <h2 class="font-semibold text-2xl">{{ event?.name }}</h2>
-          <div class="breadcrumbs text-sm text-gray-500/70">
-            <ul>
-              <li><a routerLink="/">{{ 'event.home' | translate }}</a></li>
-              <li><a routerLink="/events">{{ 'event.events' | translate }}</a></li>
-              <li>{{ event?.name }}</li>
-            </ul>
-          </div>
-          <div
-            class="md:hidden lg:hidden bg-slate-200 flex justify-between items-center mx-8 shadow-md rounded-lg p-4 max-w-md w-full"
-          >
-            @if (event) {
-              @if (event.hasTicket) {
-              <span class="text-green-500 font-bold"
-              >{{ 'event.registered' | translate }}</span
-              >
-                }
-              @else if (isEventExpired(event.event_time)) {
-                <span class="text-red-500 font-bold"
-                >{{ 'event.expired' | translate }}</span
-                >
-              } @else {
-                <div class="flex flex-col font-semibold">
-                  <span class="text-gray-800 mx-2">{{ priceMessage }}</span>
-                  <span
-                    class="text-gray-800 mx-2">{{ remainCountMessage }}</span>
-                </div>
-                <button
-                  class="btn btn-secondary font-semibold text-gray-300 px-4 py-2"
-                  [disabled]="isBuyButtonDisabled"
-                  (click)="purchase(event.id)"
-                >
-                  {{ 'event.buy' | translate }}
-                </button>
-              }
-            }
-          </div>
-        </div>
+@if (event(); as event) {
+  <div class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+      <div class="breadcrumbs text-sm text-gray-600">
+        <ul>
+          <li><a routerLink="/">{{ 'event.home' | translate }}</a></li>
+          <li><a routerLink="/events">{{ 'event.events' | translate }}</a></li>
+          <li><bdi>{{ event.subject }}</bdi></li>
+        </ul>
+      </div>
 
-        <div
-          class="max-md:hidden bg-slate-200 flex justify-between items-center mx-8 shadow-md rounded-lg p-4 max-w-md"
-        >
-          @if (event) {
-            @if (event.hasTicket==true) {
-              <span class="text-green-500 font-bold"
-              >{{ 'event.registered' | translate }}</span
-              >
+      <div class="mt-4 grid items-start gap-6 lg:grid-cols-3">
+        <!-- Main card -->
+        <article class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md lg:col-span-2">
+          <img
+            [src]="display.cover(event)"
+            (error)="display.usePlaceholder($event)"
+            alt=""
+            class="h-72 w-full bg-gray-100"
+            [class]="event.gallery.length ? 'object-cover' : 'object-contain p-8'"
+          />
+          <div class="p-6">
+            <span class="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700">{{ event.eventType.name }}</span>
+            <h1 class="mt-3 text-2xl font-semibold text-gray-900"><bdi>{{ event.subject }}</bdi></h1>
+            @if (event.description) {
+              <h2 class="mt-6 mb-2 text-lg font-semibold text-gray-800">{{ 'event.description' | translate }}</h2>
+              <p class="whitespace-pre-line leading-relaxed text-gray-600" dir="auto">{{ event.description }}</p>
             }
-            @else if (isEventExpired(event.event_time)) {
-              <span class="text-red-500 font-bold"
-              >{{ 'event.expired' | translate }}</span
-              >
+          </div>
+        </article>
+
+        <div class="grid gap-6">
+          <!-- Ticket card -->
+          <article class="rounded-2xl border border-gray-100 bg-white p-6 shadow-md">
+            <h2 class="mb-4 text-lg font-semibold text-gray-800">{{ 'event.tickets' | translate }}</h2>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-gray-600">
+              <dt>{{ 'event.price' | translate }}</dt>
+              <dd class="text-end font-semibold text-gray-900"><bdi>{{ display.price(event) }}</bdi></dd>
+              <dt>{{ 'event.capacity' | translate }}</dt>
+              <dd class="text-end font-semibold text-gray-900"><bdi dir="ltr">{{ display.capacity(event) }}</bdi></dd>
+            </dl>
+            @if (display.hasEnded(event)) {
+              <p class="mt-5 text-center font-semibold text-red-600">{{ 'event.expired' | translate }}</p>
             } @else {
-              <div class="flex flex-col font-semibold">
-                <span class="text-gray-800 mx-2">{{ priceMessage }}</span>
-                <span class="text-gray-800 mx-2">{{ remainCountMessage }}</span>
-              </div>
               <button
-                class="btn btn-secondary font-semibold text-gray-300 px-4 py-2"
-                [disabled]="isBuyButtonDisabled"
-                (click)="purchase(event.id)"
+                type="button"
+                class="btn btn-secondary mt-5 w-full"
+                [disabled]="buying() || !display.canBuy(event)"
+                (click)="buy(event)"
               >
-                {{ 'event.buy' | translate }}
+                {{ (buying() ? 'common.loading' : 'event.buy') | translate }}
               </button>
             }
-          }
+          </article>
+
+          <!-- Details card -->
+          <article class="rounded-2xl border border-gray-100 bg-white p-6 shadow-md">
+            <h2 class="mb-4 text-lg font-semibold text-gray-800">{{ 'event.details' | translate }}</h2>
+            <dl class="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-gray-600">
+              <dt>{{ 'event.starts' | translate }}</dt>
+              <dd class="text-end text-gray-900"><bdi dir="ltr">{{ event.startDate | persianDate }}</bdi></dd>
+              <dt>{{ 'event.ends' | translate }}</dt>
+              <dd class="text-end text-gray-900"><bdi dir="ltr">{{ event.endDate | persianDate }}</bdi></dd>
+              @if (event.address) {
+                <dt>{{ 'event.address' | translate }}</dt>
+                <dd class="text-end text-gray-900"><bdi>{{ event.address }}</bdi></dd>
+              }
+            </dl>
+            @if (event.linkGoogleMap) {
+              <a [href]="event.linkGoogleMap" target="_blank" rel="noopener noreferrer" class="btn mt-5 w-full">
+                {{ 'event.openMap' | translate }} ↗
+              </a>
+            }
+          </article>
         </div>
       </div>
+
+      <!-- Gallery card -->
+      @if (event.gallery.length) {
+        <article class="mt-6 rounded-2xl border border-gray-100 bg-white p-6 shadow-md">
+          <h2 class="mb-4 text-lg font-semibold text-gray-800">{{ 'event.gallery' | translate }}</h2>
+          <app-carousel
+            [items]="event.gallery"
+            [visibleCount]="3"
+            [scrollCount]="1"
+            [responsiveOptions]="responsiveOptions"
+            [label]="'event.gallery' | translate"
+          >
+            <ng-template #carouselItem let-image>
+              <img
+                [src]="display.imageUrl(image)"
+                (error)="display.usePlaceholder($event)"
+                [alt]="'event.galleryImage' | translate"
+                class="h-64 w-full rounded-xl bg-gray-100 object-cover"
+              />
+            </ng-template>
+          </app-carousel>
+        </article>
+      }
     </div>
   </div>
-
-  @if (eventLoading) {
-    <p class="container mx-auto py-12 text-center text-gray-500">{{ 'common.loading' | translate }}</p>
-  } @else if (!event) {
-    <p class="container mx-auto py-12 text-center text-gray-500">{{ 'event.notFound' | translate }}</p>
-  } @else {
-  <section class="mb-8">
-    <div class="container mx-auto">
-      <app-carousel
-        [items]="galleryContent"
-        [visibleCount]="5"
-        [scrollCount]="5"
-        [responsiveOptions]="responsiveOptions"
-        [label]="'event.gallery' | translate"
-      >
-        <ng-template #carouselItem let-image>
-          <div class="overflow-hidden relative w-full h-[35rem] rounded-lg shadow-lg transition-transform duration-500 ease-in-out hover:scale-105">
-            <img
-              [src]="image === 'default-image.jpg' ? image : imagePrefix + '/' + image"
-              [alt]="(image === 'default-image.jpg' ? 'event.defaultImage' : 'event.galleryImage') | translate"
-              class="h-full w-full object-cover"
-            />
-          </div>
-        </ng-template>
-      </app-carousel>
-    </div>
-  </section>
-
-  <section class="py-10 bg-slate-100">
-    <div class="container mx-auto px-4">
-      <h2 class="text-center text-3xl font-semibold text-gray-800 mb-12">
-        {{ 'event.details' | translate }}
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div
-          class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
-        >
-          <h3 class="text-2xl font-semibold text-gray-800 mb-4">
-            {{ 'event.description' | translate }}
-          </h3>
-          <div
-            class="text-gray-600 leading-relaxed"
-            [innerHTML]="event.description"
-          ></div>
-        </div>
-
-        <div
-          class="p-6 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300"
-        >
-          <h3 class="text-2xl font-semibold text-gray-800 mb-4">
-            {{ 'event.details' | translate }}
-          </h3>
-          <ul class="space-y-4 text-gray-700">
-            <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">{{ 'event.address' | translate }}:</span>
-              <span class="text-gray-600">{{ event?.location_address }}</span>
-            </li>
-            <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">{{ 'event.time' | translate }}:</span>
-              <span class="text-gray-600">{{
-                  event?.event_time ?? "" | persianDate
-                }}</span>
-            </li>
-            <li class="flex items-center">
-              <span class="font-semibold text-gray-900 w-24">{{ 'event.tags' | translate }}:</span>
-              <span class="text-gray-600">{{ event?.tags?.join(", ") }}</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="py-10">
-    <div class="container mx-auto">
-      <h3 class="font-semibold text-xl mb-4">{{ 'event.location' | translate }}</h3>
-      <div id="map" style="height: 400px"></div>
-    </div>
-  </section>
-  }
-</section>
+} @else {
+  <p class="container mx-auto min-h-[30rem] py-12 text-center text-gray-500">
+    {{ (loading() ? 'common.loading' : 'event.notFound') | translate }}
+  </p>
+}
