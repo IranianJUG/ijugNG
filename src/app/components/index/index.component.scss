@@ -16,6 +16,11 @@
   transition: transform 0.4s ease-out;
 }
 
+/* Lit, because the blue of the logo is too dark for dark glass */
+:host-context([data-theme='night']) .stage-pane {
+  background: linear-gradient(160deg, rgb(240 247 249 / 0.95), rgb(176 205 215 / 0.88));
+}
+
 .stage-logo {
   width: 58%;
   transform: translateZ(50px);

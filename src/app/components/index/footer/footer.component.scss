@@ -1,6 +1,6 @@
 .footer-panel {
   border-radius: var(--radius-panel);
-  background: rgb(8 66 82 / 0.93);
+  background: var(--footer);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), var(--lift-2);
 
   a:hover {
@@ -9,7 +9,7 @@
 
   .field-input,
   .btn {
-    background: rgb(255 255 255 / 0.94);
+    background: var(--footer-control);
   }
 
   :focus-visible {

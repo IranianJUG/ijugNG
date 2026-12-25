@@ -22,7 +22,7 @@
               class="field-input"
             />
             @if (registerForm.controls.first_name.touched && registerForm.controls.first_name.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ 'auth.required' | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ 'auth.required' | translate }}</p>
             }
           </div>
           <div class="mb-4">
@@ -35,7 +35,7 @@
               class="field-input"
             />
             @if (registerForm.controls.last_name.touched && registerForm.controls.last_name.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ 'auth.required' | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ 'auth.required' | translate }}</p>
             }
           </div>
           <div class="mb-4">
@@ -50,7 +50,7 @@
               class="field-input"
             />
             @if (registerForm.controls.mobile.touched && registerForm.controls.mobile.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ (registerForm.controls.mobile.hasError('required') ? 'auth.required' : 'auth.invalidPhone') | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ (registerForm.controls.mobile.hasError('required') ? 'auth.required' : 'auth.invalidPhone') | translate }}</p>
             }
           </div>
           <div class="mb-4">
@@ -64,7 +64,7 @@
               class="field-input"
             />
             @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ (registerForm.controls.email.hasError('required') ? 'auth.required' : 'auth.invalidEmail') | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ (registerForm.controls.email.hasError('required') ? 'auth.required' : 'auth.invalidEmail') | translate }}</p>
             }
           </div>
           <div class="mb-4">
@@ -78,7 +78,7 @@
               class="field-input"
             />
             @if (registerForm.controls.national_code.touched && registerForm.controls.national_code.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ 'auth.required' | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ 'auth.required' | translate }}</p>
             }
           </div>
           <div class="mb-4">
@@ -133,7 +133,7 @@
               <app-otp-input [formControl]="otpForm.controls.otp" [label]="'auth.sentCode' | translate" />
             </div>
             @if (otpForm.controls.otp.touched && otpForm.controls.otp.invalid) {
-              <p class="mt-1 text-sm text-red-700">{{ (otpForm.controls.otp.hasError('required') ? 'auth.required' : 'auth.invalidOtp') | translate }}</p>
+              <p class="mt-1 text-sm text-danger">{{ (otpForm.controls.otp.hasError('required') ? 'auth.required' : 'auth.invalidOtp') | translate }}</p>
             }
           </div>
           <button

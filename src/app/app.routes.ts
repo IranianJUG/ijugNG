@@ -79,8 +79,13 @@ export const routes: Routes = [
       }
     ]
   },
+  // The admin pages are not protected: neither this site nor the event API has admin accounts yet.
   {
-    // Not protected: neither this site nor the event API has admin accounts yet.
+    path: 'admin/events',
+    loadComponent: () =>
+      import('./components/admin/admin-event/admin-event.component').then((m) => m.AdminEventComponent),
+  },
+  {
     path: 'admin/events/new',
     loadComponent: () => import('./components/admin/add-event/add-event.component').then((m) => m.AddEventComponent),
   },

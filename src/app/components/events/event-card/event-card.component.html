@@ -1,21 +1,22 @@
 @let item = event();
+@let image = display.image(item);
 <a
   [routerLink]="['/events', item.code]"
   class="glass-card glass-link group flex h-full flex-col p-2.5"
 >
   <div class="well relative h-48 overflow-hidden">
     <img
-      [src]="display.cardImage(item)"
+      [src]="image ?? display.placeholder"
       (error)="display.usePlaceholder($event)"
       alt=""
       loading="lazy"
       class="h-full w-full"
-      [class]="display.hasImage(item) ? 'object-cover' : 'object-contain p-6'"
+      [class]="image ? 'object-cover' : 'object-contain p-6'"
     />
     <div class="absolute top-3 start-3 flex gap-2 text-xs">
-      <span class="rounded-full bg-white/95 px-3 py-1 text-gray-800 shadow">{{ item.eventType.name }}</span>
+      <span class="rounded-full bg-[var(--glass-solid)] px-3 py-1 text-gray-800 shadow">{{ item.eventType.name }}</span>
       @if (display.hasEnded(item)) {
-        <span class="rounded-full bg-gray-800/90 px-3 py-1 text-white shadow">{{ 'event.ended' | translate }}</span>
+        <span class="rounded-full bg-black/70 px-3 py-1 text-white shadow">{{ 'event.ended' | translate }}</span>
       }
     </div>
   </div>

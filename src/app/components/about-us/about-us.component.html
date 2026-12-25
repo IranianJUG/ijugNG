@@ -45,7 +45,7 @@
 
     <!-- کارت کوچک با رنگ برند -->
     <div
-      class="mt-6 rounded-[2rem] bg-brand/95 p-6 text-white shadow-lg md:px-10"
+      class="mt-6 rounded-[2rem] bg-secondary/95 p-6 text-white shadow-lg md:px-10"
     >
       <h2 class="text-xl font-semibold mb-2">
         {{ 'about.missionTitle' | translate }}
@@ -59,7 +59,7 @@
     @let t = ee4jText();
     <article class="glass mt-6 p-4 md:p-10">
       <header class="flex flex-col sm:flex-row items-center gap-6 mb-6">
-        <div class="flex h-28 w-28 shrink-0 items-center justify-center well">
+        <div class="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-[var(--tile)]">
           <img [src]="ee4j.logo" [alt]="ee4j.title" class="max-h-20 max-w-20 object-contain" />
         </div>
         <div class="text-center sm:text-start">

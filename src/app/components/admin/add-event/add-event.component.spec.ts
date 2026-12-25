@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { TranslateModule } from '@ngx-translate/core';
 import { httpInterceptor } from '../../../http.interceptor';
@@ -25,6 +25,7 @@ describe('AddEventComponent', () => {
       ],
     });
     http = TestBed.inject(HttpTestingController);
+    const navigate = spyOn(TestBed.inject(Router), 'navigate').and.resolveTo(true);
     const fixture = TestBed.createComponent(AddEventComponent);
     fixture.detectChanges();
     http.expectOne((r) => r.url.endsWith('/event-types')).flush({ items: types });
@@ -45,13 +46,13 @@ describe('AddEventComponent', () => {
       type('startDate', '2027-01-01T10:00');
       type('endDate', '2027-01-01T12:00');
     };
-    return { fixture, page, type, fillRequired, save: () => click('button[type=submit]'), click };
+    return { fixture, page, navigate, type, fillRequired, save: () => click('button[type=submit]'), click };
   }
 
   const createRequest = () => http.expectOne((r) => r.method === 'POST' && r.url.endsWith('/api/v1/events'));
 
-  it('sends the event, with empty optional fields as null', () => {
-    const { fixture, page, fillRequired, save } = open();
+  it('sends the event, with empty optional fields as null, and goes to the table', () => {
+    const { navigate, fillRequired, save } = open();
     fillRequired();
     save();
 
@@ -60,34 +61,32 @@ describe('AddEventComponent', () => {
       subject: 'Java 25', code: 'JUG-1', eventTypeId: 7,
       startDate: new Date('2027-01-01T10:00').toISOString(), endDate: new Date('2027-01-01T12:00').toISOString(),
       address: null, linkGoogleMap: null, price: null, capacity: null, remainingCapacity: null,
-      paymentEventId: null, description: null, thumbnail: null, gallery: [],
+      paymentEventId: null, payable: false, description: null, thumbnail: null,
     });
-    request.flush({ code: 'JUG-1', eventType: MEETUP });
-    fixture.detectChanges();
-
-    expect(page.querySelector('[role=status] a')?.getAttribute('href')).toBe('/events/JUG-1');
-    expect(page.querySelector<HTMLInputElement>('#subject')!.value).toBe('');
-    expect(page.querySelectorAll('.error').length).toBe(0);
+    request.flush({ id: 3, code: 'JUG-1', thumbnail: '/9j/4A==' });
+    expect(navigate).toHaveBeenCalledOnceWith(['/admin/events'], {
+      state: { created: { id: 3, code: 'JUG-1', thumbnail: null } },
+    });
   });
 
-  it('sends tickets, with all seats left, and one image per line', () => {
+  it('sends tickets, with all seats left', () => {
     const { type, fillRequired, save } = open();
     fillRequired();
-    type('price', '0');
+    type('price', '2500000');
+    type('paymentEventId', '12');
     type('capacity', '100');
-    type('gallery', 'events/a.jpg\n\n https://example.com/b.jpg \n');
     save();
 
     expect(createRequest().request.body).toEqual(
       jasmine.objectContaining({
-        price: 0, capacity: 100, remainingCapacity: 100, gallery: ['events/a.jpg', 'https://example.com/b.jpg'],
+        price: 2500000, capacity: 100, remainingCapacity: 100, paymentEventId: 12, payable: true,
       }),
     );
   });
 
   describe('thumbnail', () => {
     const image = (type = 'image/png', size = 10) => new File([new Uint8Array(size)], 'cover.png', { type });
-    const uploadRequest = () => http.expectOne((r) => r.method === 'POST' && r.url.endsWith('/api/v1/images'));
+    const TEN_ZERO_BYTES = 'AAAAAAAAAAAAAA==';
 
     function choose({ fixture, page }: ReturnType<typeof open>, file: File) {
       const input = page.querySelector<HTMLInputElement>('#thumbnail')!;
@@ -98,33 +97,38 @@ describe('AddEventComponent', () => {
       fixture.detectChanges();
     }
 
-    it('is previewed, uploaded on save and not uploaded again after an error', () => {
+    /** Reading the thumbnail takes a moment, so the request is not there right after saving. */
+    async function createRequestWithThumbnail() {
+      for (let i = 0; i < 100; i++) {
+        const [request] = http.match((r) => r.method === 'POST' && r.url.endsWith('/api/v1/events'));
+        if (request) return request;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      throw new Error('The event was not sent');
+    }
+
+    it('is sent as Base64 text, also when saving again after an error', async () => {
       const form = open();
-      const file = image();
       form.fillRequired();
-      choose(form, file);
+      choose(form, image());
       expect(form.page.querySelector('img')?.src).toMatch(/^blob:/);
       form.save();
 
-      const upload = uploadRequest();
-      expect(((upload.request.body as FormData).get('file') as File).size).toBe(file.size);
-      upload.flush({ name: 'abc.png' });
-      const failed = createRequest();
-      expect(failed.request.body.thumbnail).toBe('abc.png');
+      const failed = await createRequestWithThumbnail();
+      expect(failed.request.body.thumbnail).toBe(TEN_ZERO_BYTES);
       failed.flush(null, { status: 409, statusText: 'Conflict' });
       form.fixture.detectChanges(); // enables the save button again
 
       form.type('code', 'JUG-2');
       form.save();
-      const retried = createRequest();
-      expect(retried.request.body.thumbnail).toBe('abc.png');
+      const retried = await createRequestWithThumbnail();
+      expect(retried.request.body.thumbnail).toBe(TEN_ZERO_BYTES);
       retried.flush({ code: 'JUG-2', eventType: MEETUP });
-      form.fixture.detectChanges();
-      expect(form.page.querySelector('img')).toBeNull();
+      expect(form.navigate).toHaveBeenCalledTimes(1);
       http.verify();
     });
 
-    it('must be an image of at most 5 MB', () => {
+    it('must be of a known type and not too large', () => {
       const form = open();
       form.fillRequired();
       for (const file of [image('image/svg+xml'), image('image/png', 5 * 1024 * 1024 + 1)]) {
@@ -136,12 +140,15 @@ describe('AddEventComponent', () => {
       http.verify();
     });
 
-    it('is marked when the API rejects it, and can be removed', () => {
+    it('is marked when the API rejects it, and can be removed', async () => {
       const form = open();
       form.fillRequired();
       choose(form, image());
       form.save();
-      uploadRequest().flush({ errors: [{ field: 'file', message: '' }] }, { status: 400, statusText: 'Bad Request' });
+      (await createRequestWithThumbnail()).flush(
+        { errors: [{ field: 'thumbnail', message: '' }] },
+        { status: 400, statusText: 'Bad Request' },
+      );
       form.fixture.detectChanges();
       expect(form.page.querySelector('#thumbnail-error')).not.toBeNull();
 

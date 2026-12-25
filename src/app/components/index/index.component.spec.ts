@@ -26,7 +26,7 @@ describe('IndexComponent recent events', () => {
 
     const event = (id: number) => ({
       id, subject: `Event ${id}`, code: `E-${id}`, startDate: '2027-01-01T10:00:00Z', endDate: '2027-01-01T12:00:00Z',
-      eventType: { id: 1, name: 'Meetup', code: 'MEETUP' }, gallery: [],
+      eventType: { id: 1, name: 'Meetup', code: 'MEETUP' }, thumbnail: null,
     }) as unknown as JugEvent;
     request.flush({ items: [event(3), event(2), event(1)] });
     fixture.detectChanges();

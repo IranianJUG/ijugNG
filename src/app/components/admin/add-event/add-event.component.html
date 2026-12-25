@@ -6,7 +6,15 @@
 
 <div>
   <form class="container mx-auto grid max-w-3xl gap-6 px-4 py-8" [formGroup]="form" (ngSubmit)="save()" novalidate>
-    <h1 class="text-3xl font-semibold">{{ 'admin.addEvent' | translate }}</h1>
+    <div>
+      <h1 class="text-3xl font-semibold">{{ 'admin.addEvent' | translate }}</h1>
+      <div class="breadcrumbs text-sm text-gray-600">
+        <ul>
+          <li><a routerLink="/admin/events">{{ 'admin.events' | translate }}</a></li>
+          <li>{{ 'admin.addEvent' | translate }}</li>
+        </ul>
+      </div>
+    </div>
 
     <section class="card-box glass">
       <h2>{{ 'admin.main' | translate }}</h2>
@@ -213,7 +221,7 @@
             id="thumbnail"
             type="file"
             [class.hidden]="form.controls.thumbnail.value"
-            [accept]="thumbnailTypes"
+            [accept]="imageTypes"
             aria-describedby="thumbnail-error thumbnail-hint"
             [attr.aria-invalid]="!!fieldError('thumbnail')"
             (change)="chooseThumbnail(thumbnailInput)"
@@ -232,28 +240,11 @@
           <p class="hint" id="thumbnail-hint">{{ 'admin.hints.thumbnail' | translate }}</p>
           <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'thumbnail' }" />
         </div>
-        <div class="field sm:col-span-2">
-          <label for="gallery">{{ 'admin.fields.gallery' | translate }} <small>({{ 'admin.optional' | translate }})</small></label>
-          <textarea
-            id="gallery"
-            formControlName="gallery" dir="ltr" rows="4"
-            aria-describedby="gallery-error gallery-hint"
-            [attr.aria-invalid]="!!fieldError('gallery')"
-          ></textarea>
-          <p class="hint" id="gallery-hint">{{ 'admin.hints.gallery' | translate }}</p>
-          <ng-container *ngTemplateOutlet="fieldMessage; context: { $implicit: 'gallery' }" />
-        </div>
       </div>
     </section>
 
     @if (error(); as message) {
-      <p class="rounded-2xl border border-red-300 bg-red-100 p-3 text-red-800" role="alert">{{ message | translate }}</p>
-    }
-    @if (saved(); as event) {
-      <p class="rounded-2xl border border-green-300 bg-green-100 p-3 text-green-800" role="status">
-        {{ 'admin.saved' | translate }}
-        <a class="underline" [routerLink]="['/events', event.code]">{{ 'admin.view' | translate }}</a>
-      </p>
+      <p class="rounded-2xl border border-red-300 bg-red-100 p-3 text-red-800 dark:border-red-300/40 dark:bg-red-950/70 dark:text-red-200" role="alert">{{ message | translate }}</p>
     }
     <button type="submit" class="btn btn-secondary" [disabled]="saving()">
       {{ (saving() ? 'admin.saving' : 'admin.save') | translate }}

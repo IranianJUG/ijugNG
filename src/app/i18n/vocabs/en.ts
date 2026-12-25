@@ -3,6 +3,7 @@ export const locale = {
   data: {
     app: { title: 'Iranian Java User Group', brand: 'Iranian Java User Group (IJUG)' },
     languages: { en: '🇺🇸 English', fa: '🇮🇷 Persian', select: 'Select language' },
+    theme: { dark: 'Dark style' },
     accessibility: { previous: 'Previous', next: 'Next', slide: 'Slide', slideNumber: 'Slide {slideNumber}', pageLabel: 'Page {page}' },
     common: { loading: 'Loading…' },
     menu: {
@@ -68,6 +69,20 @@ export const locale = {
       openMap: 'Open in Google Maps', ended: 'Ended', notOnSale: 'Not on sale', tickets: 'Tickets', viewDetails: 'View details',
     },
     admin: {
+      events: 'Manage events', addNewEvent: 'Add new event', availableAfterEnd: 'Images can be uploaded after the event ends.',
+      upload: {
+        button: 'Upload images',
+        hint: 'Up to 20 JPEG, PNG or WebP images at a time, up to 20 MB each.',
+        progress: 'Uploading image {{number}} of {{total}}…',
+        added: 'Images added to the gallery: {{count}}',
+        problems: 'These images were not added:',
+        tooMany: 'Choose up to 20 images at a time.',
+        type: 'must be a JPEG, PNG or WebP image',
+        size: 'is larger than 20 MB',
+        unreadable: 'cannot be read as an image',
+        failed: 'the upload failed',
+        retry: 'Try the failed uploads again',
+      },
       addEvent: 'Add event', save: 'Save event', saving: 'Saving…', saved: 'The event was saved.', view: 'View event',
       fixErrors: 'Please correct the marked fields.', optional: 'optional',
       main: 'Main information', when: 'Date and place', ticket: 'Tickets', more: 'Description and images',
@@ -76,14 +91,13 @@ export const locale = {
       fields: {
         subject: 'Title', code: 'Code', eventTypeId: 'Event type', startDate: 'Starts', endDate: 'Ends', address: 'Address',
         linkGoogleMap: 'Google Maps link', price: 'Price (rials)', capacity: 'Capacity', paymentEventId: 'Smartis event ID',
-        description: 'Description', gallery: 'Images', thumbnail: 'Thumbnail',
+        description: 'Description', thumbnail: 'Thumbnail',
       },
       hints: {
         code: 'Used in the page address, such as JUG-2027-01.', dates: 'Gregorian date, in your computer’s time zone.',
         price: '0 is free. Leave empty if tickets are not on sale.', capacity: 'Leave empty for unlimited.',
         paymentEventId: 'The Buy button only works when this is set.',
-        thumbnail: 'Shown on the home and events pages. JPEG, PNG or WebP, up to 5 MB.',
-        gallery: 'One https link or storage path per line, up to 20. The first is the cover.',
+        thumbnail: 'Shown on the home, events and event pages. JPEG, PNG or WebP, up to 5 MB.',
       },
       invalid: {
         subject: 'Enter a title of up to 255 characters.', code: 'Use only English letters and digits, separated by a single - or _.',
@@ -93,7 +107,6 @@ export const locale = {
         price: 'Enter a whole number, 0 or more.', capacity: 'Enter a whole number, 0 or more.',
         paymentEventId: 'Enter a whole number, 1 or more.', description: 'Use up to 10,000 characters.',
         thumbnail: 'Choose a JPEG, PNG or WebP image of up to 5 MB.',
-        gallery: 'Enter up to 20 https links or storage paths, one per line, without spaces.',
       },
     },
     payment: { traceNumber: 'Reference number', amount: 'Amount', model: 'Reason', status: 'Status' },

@@ -1,9 +1,9 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { HANDLES_OWN_ERRORS } from '../http.interceptor';
-import { EventType, JugEvent, NewEvent, PageResponse, PurchaseResponse } from '../interfaces/event';
+import { EventType, GalleryImage, JugEvent, NewEvent, PageResponse, PurchaseResponse } from '../interfaces/event';
 
 const API_URL = environment.EVENT_API_URL + '/events';
 const TYPES_URL = environment.EVENT_API_URL + '/event-types';
@@ -33,11 +33,22 @@ export class EventService {
     return this.http.post<JugEvent>(API_URL, event, { context: ownErrors() });
   }
 
-  /** Stores an image and returns its name, to use as an event's thumbnail. The caller must show any error. */
-  uploadImage(image: Blob): Observable<{ name: string }> {
-    const body = new FormData();
-    body.append('file', image, 'thumbnail');
-    return this.http.post<{ name: string }>(environment.EVENT_API_URL + '/images', body, { context: ownErrors() });
+  /** Gallery images of an event, newest first. The caller must handle any error. */
+  getGallery(event: JugEvent): Observable<GalleryImage[]> {
+    return this.http.get<GalleryImage[]>(environment.GALLERY_API_URL, {
+      params: { eventCode: event.code, eventID: event.id },
+      context: ownErrors(),
+    });
+  }
+
+  /** Adds an image to the gallery of an event, and reports the progress. The caller must show any error. */
+  addToGallery(event: JugEvent, image: Blob, fileName: string): Observable<HttpEvent<GalleryImage>> {
+    return this.http.post<GalleryImage>(environment.GALLERY_API_URL, image, {
+      params: { eventCode: event.code, eventID: event.id, fileName },
+      context: ownErrors(),
+      observe: 'events',
+      reportProgress: true,
+    });
   }
 
   /** Up to 100 event types, by name. The caller must show any error. */

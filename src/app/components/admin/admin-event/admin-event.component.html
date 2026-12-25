@@ -1,0 +1,58 @@
+<section class="container mx-auto my-10 min-h-[30rem] px-4">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h1 class="text-3xl font-semibold">{{ 'admin.events' | translate }}</h1>
+    <a routerLink="/admin/events/new" class="btn btn-secondary">{{ 'admin.addNewEvent' | translate }}</a>
+  </div>
+
+  @if (created; as event) {
+    <p class="mb-6 rounded-2xl border border-green-300 bg-green-100 p-3 text-green-800 dark:border-green-300/40 dark:bg-green-950/70 dark:text-green-200" role="status">
+      {{ 'admin.saved' | translate }}
+      <a class="underline" [routerLink]="['/events', event.code]">{{ 'admin.view' | translate }}</a>
+    </p>
+  }
+
+  <div class="glass p-6">
+    @if (events().length) {
+      <p class="mb-4 text-sm text-gray-500">{{ 'admin.upload.hint' | translate }}</p>
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'event.name' | translate }}</th>
+              <th scope="col">{{ 'event.starts' | translate }}</th>
+              <th scope="col">{{ 'event.ends' | translate }}</th>
+              <th scope="col">{{ 'event.gallery' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (event of events(); track event.id) {
+              <tr>
+                <td class="min-w-40 font-semibold">
+                  <a class="hover:underline" [routerLink]="['/events', event.code]"><bdi>{{ event.subject }}</bdi></a>
+                </td>
+                <td class="whitespace-nowrap"><bdi dir="ltr">{{ event.startDate | persianDate }}</bdi></td>
+                <td class="whitespace-nowrap"><bdi dir="ltr">{{ event.endDate | persianDate }}</bdi></td>
+                <td class="w-80 min-w-64"><app-gallery-upload [event]="event" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (loading()) {
+      <p class="py-8 text-center text-gray-500" role="status">{{ 'common.loading' | translate }}</p>
+    } @else if (failed()) {
+      <div class="py-8 text-center text-gray-500" role="alert">
+        <p>{{ 'errors.requestFailed' | translate }}</p>
+        <button type="button" class="btn mt-4" (click)="loadMore()">{{ 'event.retry' | translate }}</button>
+      </div>
+    } @else if (!events().length) {
+      <p class="py-8 text-center text-gray-500">{{ 'event.noEvents' | translate }}</p>
+    } @else if (hasMore()) {
+      <div class="mt-6 text-center">
+        <button type="button" class="btn" (click)="loadMore()">{{ 'event.loadMore' | translate }}</button>
+      </div>
+    }
+  </div>
+</section>

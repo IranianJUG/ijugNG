@@ -9,9 +9,8 @@ import { JugEvent } from '../../interfaces/event';
 function event(id: number): JugEvent {
   return {
     id, subject: `Event ${id}`, code: `E-${id}`, startDate: '2027-01-01T10:00:00Z', endDate: '2027-01-01T12:00:00Z',
-    eventType: { id: 1, name: 'Meetup', code: 'MEETUP' }, data: null, description: null, address: null,
-    linkGoogleMap: null, price: null, capacity: null, remainingCapacity: null, thumbnail: null, gallery: [], paymentEventId: null,
-    createdAt: '', updatedAt: '', version: 0,
+    eventType: { id: 1, name: 'Meetup', code: 'MEETUP' }, description: null, address: null,
+    linkGoogleMap: null, price: null, capacity: null, remainingCapacity: null, thumbnail: null, paymentEventId: null,
   };
 }
 

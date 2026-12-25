@@ -12,6 +12,16 @@
   <meta name="apple-mobile-web-app-title" content="انجمن کاربران جاوا ایران" />
   <link rel="manifest" href="/favicon/site.webmanifest" />
   <meta charset="UTF-8">
+  <script>
+    // Before the page is drawn: the visitor's choice, or else the style of their system (see ThemeService)
+    (function () {
+      var theme = localStorage.getItem('theme');
+      if (theme !== 'winter' && theme !== 'night') {
+        theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'winter';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

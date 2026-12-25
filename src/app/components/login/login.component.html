@@ -24,7 +24,7 @@
             class="field-input"
           />
           @if (phoneForm.controls.phone.touched && phoneForm.controls.phone.invalid) {
-            <p class="mt-1 text-sm text-red-700">{{ (phoneForm.controls.phone.hasError('required') ? 'auth.required' : 'auth.invalidPhone') | translate }}</p>
+            <p class="mt-1 text-sm text-danger">{{ (phoneForm.controls.phone.hasError('required') ? 'auth.required' : 'auth.invalidPhone') | translate }}</p>
           }
         </div>
         <button
@@ -62,7 +62,7 @@
             <app-otp-input [formControl]="otpForm.controls.otp" [label]="'auth.sentCode' | translate" />
           </div>
           @if (otpForm.controls.otp.touched && otpForm.controls.otp.invalid) {
-            <p class="mt-1 text-sm text-red-700">{{ (otpForm.controls.otp.hasError('required') ? 'auth.required' : 'auth.invalidOtp') | translate }}</p>
+            <p class="mt-1 text-sm text-danger">{{ (otpForm.controls.otp.hasError('required') ? 'auth.required' : 'auth.invalidOtp') | translate }}</p>
           }
         </div>
         <button

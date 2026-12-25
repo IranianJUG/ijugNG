@@ -3,6 +3,7 @@ export const locale = {
   data: {
     app: { title: 'انجمن کاربران جاوا ایران', brand: 'انجمن کاربران جاوا ایران (IJUG)' },
     languages: { en: '🇺🇸 انگلیسی', fa: '🇮🇷 فارسی', select: 'انتخاب زبان' },
+    theme: { dark: 'حالت تیره' },
     accessibility: { previous: 'قبلی', next: 'بعدی', slide: 'اسلاید', slideNumber: 'اسلاید {slideNumber}', pageLabel: 'صفحه {page}' },
     common: { loading: 'در حال بارگذاری…' },
     menu: {
@@ -68,6 +69,20 @@ export const locale = {
       openMap: 'مشاهده در Google Maps', ended: 'برگزار شده', notOnSale: 'فروش بلیت فعال نیست', tickets: 'بلیت', viewDetails: 'مشاهده جزئیات',
     },
     admin: {
+      events: 'مدیریت رویدادها', addNewEvent: 'افزودن رویداد جدید', availableAfterEnd: 'بارگذاری تصویر پس از پایان رویداد فعال می‌شود.',
+      upload: {
+        button: 'بارگذاری تصاویر',
+        hint: 'هر بار حداکثر 20 تصویر JPEG، PNG یا WebP، هر کدام تا 20 مگابایت.',
+        progress: 'در حال بارگذاری تصویر {{number}} از {{total}}…',
+        added: 'تعداد تصاویر اضافه‌شده به گالری: {{count}}',
+        problems: 'این تصاویر اضافه نشدند:',
+        tooMany: 'هر بار حداکثر 20 تصویر انتخاب کنید.',
+        type: 'باید JPEG، PNG یا WebP باشد',
+        size: 'بزرگ‌تر از 20 مگابایت است',
+        unreadable: 'به‌عنوان تصویر خوانده نمی‌شود',
+        failed: 'بارگذاری انجام نشد',
+        retry: 'تلاش دوباره برای موارد ناموفق',
+      },
       addEvent: 'افزودن رویداد', save: 'ذخیره رویداد', saving: 'در حال ذخیره…', saved: 'رویداد ذخیره شد.', view: 'مشاهده رویداد',
       fixErrors: 'لطفاً موارد مشخص‌شده را اصلاح کنید.', optional: 'اختیاری',
       main: 'اطلاعات اصلی', when: 'زمان و مکان', ticket: 'بلیت', more: 'توضیحات و تصاویر',
@@ -76,14 +91,13 @@ export const locale = {
       fields: {
         subject: 'عنوان', code: 'کد', eventTypeId: 'نوع رویداد', startDate: 'شروع', endDate: 'پایان', address: 'نشانی',
         linkGoogleMap: 'پیوند Google Maps', price: 'مبلغ (ریال)', capacity: 'ظرفیت', paymentEventId: 'شناسه رویداد در اسمارتیس',
-        description: 'توضیحات', gallery: 'تصاویر', thumbnail: 'تصویر کوچک',
+        description: 'توضیحات', thumbnail: 'تصویر کوچک',
       },
       hints: {
         code: 'در نشانی صفحه استفاده می‌شود، مانند JUG-2027-01.', dates: 'تاریخ میلادی، به وقت رایانه شما.',
         price: 'عدد 0 یعنی رایگان. اگر بلیت فروخته نمی‌شود خالی بگذارید.', capacity: 'برای ظرفیت نامحدود خالی بگذارید.',
         paymentEventId: 'دکمه خرید فقط با وارد کردن این شناسه فعال می‌شود.',
-        thumbnail: 'در صفحه اصلی و صفحه رویدادها نمایش داده می‌شود. JPEG، PNG یا WebP، حداکثر 5 مگابایت.',
-        gallery: 'در هر خط یک پیوند https یا مسیر فایل، حداکثر 20 مورد. اولین تصویر، تصویر اصلی است.',
+        thumbnail: 'در صفحه اصلی، صفحه رویدادها و صفحه رویداد نمایش داده می‌شود. JPEG، PNG یا WebP، حداکثر 5 مگابایت.',
       },
       invalid: {
         subject: 'عنوانی حداکثر 255 نویسه‌ای وارد کنید.', code: 'فقط حروف انگلیسی و رقم، با یک - یا _ میان آن‌ها.',
@@ -93,7 +107,6 @@ export const locale = {
         price: 'عددی صحیح، 0 یا بیشتر وارد کنید.', capacity: 'عددی صحیح، 0 یا بیشتر وارد کنید.',
         paymentEventId: 'عددی صحیح، 1 یا بیشتر وارد کنید.', description: 'حداکثر 10,000 نویسه وارد کنید.',
         thumbnail: 'یک تصویر JPEG، PNG یا WebP با حجم حداکثر 5 مگابایت انتخاب کنید.',
-        gallery: 'حداکثر 20 پیوند https یا مسیر فایل، هر کدام در یک خط و بدون فاصله وارد کنید.',
       },
     },
     payment: { traceNumber: 'کد پیگیری', amount: 'مبلغ', model: 'بابت', status: 'وضعیت' },

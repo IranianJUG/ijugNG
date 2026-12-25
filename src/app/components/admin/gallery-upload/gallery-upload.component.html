@@ -1,0 +1,46 @@
+@let ended = display.hasEnded(event());
+<input #fileInput type="file" multiple class="hidden" [accept]="imageTypes" (change)="choose(fileInput)" />
+<button
+  type="button"
+  class="btn btn-sm"
+  [disabled]="!ended || !!progress()"
+  [attr.aria-label]="('admin.upload.button' | translate) + ': ' + event().subject"
+  (click)="fileInput.click()"
+>
+  {{ 'admin.upload.button' | translate }}
+</button>
+
+@if (!ended) {
+  <p class="mt-2 text-sm text-gray-500">{{ 'admin.availableAfterEnd' | translate }}</p>
+}
+@if (progress(); as current) {
+  <p class="mt-2 text-sm text-gray-600" role="status">{{ 'admin.upload.progress' | translate: current }}</p>
+  <progress
+    class="progress mt-1 w-full"
+    max="100"
+    [value]="current.percent"
+    [attr.aria-label]="'admin.upload.button' | translate"
+  ></progress>
+} @else {
+  @if (added(); as count) {
+    <p class="mt-2 text-sm text-green-800 dark:text-green-200" role="status">
+      {{ 'admin.upload.added' | translate: { count } }}
+    </p>
+  }
+  @if (tooMany()) {
+    <p class="mt-2 text-sm text-danger" role="alert">{{ 'admin.upload.tooMany' | translate }}</p>
+  }
+  @if (problems().length) {
+    <div class="mt-2 text-sm text-danger" role="alert">
+      <p>{{ 'admin.upload.problems' | translate }}</p>
+      <ul>
+        @for (problem of problems(); track $index) {
+          <li class="break-words"><bdi>{{ problem.file.name }}</bdi>: {{ 'admin.upload.' + problem.reason | translate }}</li>
+        }
+      </ul>
+      @if (failedFiles().length) {
+        <button type="button" class="underline" (click)="upload(failedFiles())">{{ 'admin.upload.retry' | translate }}</button>
+      }
+    </div>
+  }
+}

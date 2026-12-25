@@ -1,13 +1,14 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 
 import { faLock } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { faGlobe, faUser, faBars } from '@fortawesome/free-solid-svg-icons';
+import { faGlobe, faUser, faBars, faMoon, faSun } from '@fortawesome/free-solid-svg-icons';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { TranslationService } from '../../../i18n';
 import { LoginComponent } from '../../login/login.component';
 import { LoginService } from '../../../services/login.service';
+import { ThemeService } from '../../../services/theme.service';
 import { RouterLink } from '@angular/router';
 import {RegisterComponent} from "../../register/register.component";
 
@@ -25,6 +26,9 @@ export class HeaderComponent implements OnInit {
   faInternational = faGlobe;
   faUser = faUser;
   faHamburger = faBars;
+  faMoon = faMoon;
+  faSun = faSun;
+  protected readonly theme = inject(ThemeService);
   languages = ['fa', 'en'];
   headerMenu = [
     {

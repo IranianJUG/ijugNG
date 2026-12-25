@@ -1,30 +1,23 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
+
 const THEME_STORAGE_KEY = 'theme';
 
-@Injectable({
-  providedIn: 'root'
-})
+/**
+ * Light (`winter`) or dark (`night`) style, kept in `data-theme` of the page.
+ * The script in index.html sets the first value, so that the page never flashes in the wrong style.
+ */
+@Injectable({ providedIn: 'root' })
 export class ThemeService {
+  private readonly root = document.documentElement;
+  private readonly isDark = signal(this.root.dataset['theme'] === 'night');
+  readonly dark = this.isDark.asReadonly();
 
-  constructor() { }
-
-  setTheme(theme: string) {
-    localStorage.setItem(THEME_STORAGE_KEY,theme)
-    this.changeTheme(theme)
-  }
-
-  getTheme(): string | null {
-    let theme =localStorage.getItem(THEME_STORAGE_KEY)
-    if (!theme){
-      theme="winter"
-    }
-    this.changeTheme(theme)
-    return theme
-  }
-
-
-  changeTheme(theme:string){
-    // @ts-ignore
-    document['data-theme']=theme
+  /** Changes the style and remembers it for the next visit. */
+  toggle(): void {
+    const dark = !this.isDark();
+    const theme = dark ? 'night' : 'winter';
+    this.root.dataset['theme'] = theme;
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    this.isDark.set(dark);
   }
 }

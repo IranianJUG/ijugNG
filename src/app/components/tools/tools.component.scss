@@ -26,15 +26,15 @@ $brand: var(--brand);
   border-radius: 9999px;
   font-weight: 600;
   white-space: nowrap;
-  color: #2f4650;
+  color: rgb(var(--gray-600));
   transition: background-color 0.15s, color 0.15s;
 
   &:hover {
-    color: #0f172a;
+    color: rgb(var(--gray-900));
   }
 
   &.is-active {
-    background: #fff;
+    background: var(--control-strong);
     color: $brand;
     box-shadow: var(--lift-1);
   }
@@ -60,7 +60,7 @@ $brand: var(--brand);
   width: 4.5rem;
   height: 4.5rem;
   border-radius: 0.9rem;
-  background: rgb(255 255 255 / 0.8);
+  background: var(--tile);
   box-shadow: var(--glass-edge), var(--lift-1);
 }
 
@@ -73,27 +73,27 @@ $brand: var(--brand);
 }
 
 .badge-open {
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--green-tone);
+  color: var(--green-text);
 }
 
 .badge-free {
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--blue-tone);
+  color: var(--blue-text);
 }
 
 .badge-freemium {
-  background: #f5f3ff;
-  color: #6d28d9;
+  background: var(--violet-tone);
+  color: var(--violet-text);
 }
 
 .badge-commercial {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--amber-tone);
+  color: var(--amber-text);
 }
 
 .badge-jvm {
-  background: rgb(10 99 121 / 0.1);
+  background: rgb(var(--brand-rgb) / 0.12);
   color: $brand;
 }
 

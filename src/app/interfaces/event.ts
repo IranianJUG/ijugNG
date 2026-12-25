@@ -36,7 +36,6 @@ export interface JugEvent {
   startDate: string;
   endDate: string;
   eventType: EventType;
-  data: Record<string, unknown> | null;
   description: string | null;
   address: string | null;
   linkGoogleMap: string | null;
@@ -45,20 +44,25 @@ export interface JugEvent {
   /** Null, like remainingCapacity, means unlimited. */
   capacity: number | null;
   remainingCapacity: number | null;
-  /** Name of an image uploaded to the event API, shown on event cards. */
+  /** The image itself as Base64 text: JPEG, PNG or WebP. */
   thumbnail: string | null;
-  /** Full https links or storage paths; the first is the cover. */
-  gallery: string[];
   /** Id in the payment system, not the id above. Tickets can only be bought when it is set. */
   paymentEventId: number | null;
-  createdAt: string;
-  updatedAt: string;
-  version: number;
+}
+
+/** Information about a gallery image of an event; its content has its own address. */
+export interface GalleryImage {
+  id: number;
+  fileName: string;
+  contentType: string;
+  fileSize: number;
 }
 
 /** Body for creating an event. Null fields are optional; see JugEvent for their meaning. */
-export type NewEvent = Omit<JugEvent, 'id' | 'eventType' | 'data' | 'createdAt' | 'updatedAt' | 'version'> & {
+export type NewEvent = Omit<JugEvent, 'id' | 'eventType'> & {
   eventTypeId: number;
+  /** Whether the event has to be paid for. */
+  payable: boolean;
 };
 
 /** Error body of the event API (RFC 7807). */

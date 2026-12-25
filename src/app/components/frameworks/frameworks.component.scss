@@ -10,7 +10,7 @@ $brand: var(--brand);
   width: 9rem;
   height: 9rem;
   border-radius: 1rem;
-  background: rgb(255 255 255 / 0.8);
+  background: var(--tile);
   box-shadow: var(--glass-edge), var(--lift-1);
 }
 
@@ -20,7 +20,7 @@ $brand: var(--brand);
   gap: 0.25rem;
   padding: 0.15rem 0.7rem;
   border-radius: 9999px;
-  background: #ecfdf5;
-  color: #047857;
+  background: var(--green-tone);
+  color: var(--green-text);
   font-size: 0.8rem;
 }

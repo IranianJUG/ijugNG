@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, OnInit, 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
-import { JugEvent } from '../../../interfaces/event';
+import { catchError, EMPTY, finalize, switchMap, tap } from 'rxjs';
+import { GalleryImage, JugEvent } from '../../../interfaces/event';
 import { PersianDatePipe } from '../../../pipes/persian-date.pipe';
 import { EventDisplayService } from '../../../services/event-display.service';
 import { EventService } from '../../../services/event.service';
@@ -27,6 +27,7 @@ export class EventComponent implements OnInit {
   /** Event code, from the route. */
   readonly code = input.required<string>();
   readonly event = signal<JugEvent | null>(null);
+  readonly gallery = signal<GalleryImage[]>([]);
   readonly loading = signal(true);
   readonly buying = signal(false);
 
@@ -39,11 +40,14 @@ export class EventComponent implements OnInit {
     this.eventService
       .getByCode(this.code())
       .pipe(
+        tap((event) => this.event.set(event)),
+        // The rest of the page is still useful without the gallery
+        switchMap((event) => this.eventService.getGallery(event).pipe(catchError(() => EMPTY))),
         finalize(() => this.loading.set(false)),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (event) => this.event.set(event),
+        next: (images) => this.gallery.set(images),
         error: () => this.event.set(null), // httpInterceptor has already told the user
       });
   }

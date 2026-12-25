@@ -3,33 +3,24 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { finalize, map, Observable, of, switchMap, tap } from 'rxjs';
-import { ApiProblem, EventType, JugEvent, NewEvent } from '../../../interfaces/event';
+import { finalize, Observable, of, switchMap } from 'rxjs';
+import { ApiProblem, EventType, NewEvent } from '../../../interfaces/event';
 import { PersianDatePipe } from '../../../pipes/persian-date.pipe';
 import { EventService } from '../../../services/event.service';
-import { ImageResizeService } from '../../../services/image-resize.service';
+import { IMAGE_TYPES, ImageResizeService, toBase64 } from '../../../services/image-resize.service';
 
 const CODE = /^[a-z0-9]+([_-][a-z0-9]+)*$/i;
 const WHOLE_NUMBER = /^\d+$/;
-const MAX_IMAGES = 20;
-const THUMBNAIL_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024;
-
-const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
 
 function notBlank(control: AbstractControl<string>): ValidationErrors | null {
   return control.value.trim() ? null : { required: true };
 }
 
-function images(control: AbstractControl<string>): ValidationErrors | null {
-  const list = lines(control.value);
-  return list.length > MAX_IMAGES || list.some((image) => /\s/.test(image)) ? { images: true } : null;
-}
-
 function thumbnailFile({ value }: AbstractControl<File | null>): ValidationErrors | null {
-  return !value || (THUMBNAIL_TYPES.includes(value.type) && value.size <= MAX_THUMBNAIL_BYTES) ? null : { file: true };
+  return !value || (IMAGE_TYPES.includes(value.type) && value.size <= MAX_THUMBNAIL_BYTES) ? null : { file: true };
 }
 
 /** Form that adds an event through the event API. The API makes the final check of every field. */
@@ -43,6 +34,7 @@ function thumbnailFile({ value }: AbstractControl<File | null>): ValidationError
 export class AddEventComponent {
   private readonly eventService = inject(EventService);
   private readonly imageResize = inject(ImageResizeService);
+  private readonly router = inject(Router);
   private readonly fb = inject(FormBuilder);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -54,7 +46,6 @@ export class AddEventComponent {
   readonly typeFailed = signal(false);
 
   readonly saving = signal(false);
-  readonly saved = signal<JugEvent | null>(null);
   /** Translation key of the message above the save button. */
   readonly error = signal<string | null>(null);
 
@@ -71,14 +62,11 @@ export class AddEventComponent {
     paymentEventId: this.fb.control<number | null>(null, [Validators.pattern(WHOLE_NUMBER), Validators.min(1)]),
     description: this.fb.nonNullable.control('', Validators.maxLength(10_000)),
     thumbnail: this.fb.control<File | null>(null, thumbnailFile),
-    gallery: this.fb.nonNullable.control('', images),
   });
 
-  readonly thumbnailTypes = THUMBNAIL_TYPES.join(',');
+  readonly imageTypes = IMAGE_TYPES.join(',');
   /** Local address of the chosen thumbnail. */
   readonly preview = signal<string | null>(null);
-  /** The last file that was stored, so that saving again after an error does not upload it twice. */
-  private uploaded?: { file: File; name: string };
 
   readonly typeName = this.fb.nonNullable.control('', [notBlank, Validators.maxLength(100)]);
   readonly typeCode = this.fb.nonNullable.control('', [
@@ -149,7 +137,6 @@ export class AddEventComponent {
 
   save(): void {
     if (this.saving()) return;
-    this.saved.set(null);
     this.error.set(null);
     if (this.form.invalid) {
       this.showFieldErrors();
@@ -157,29 +144,21 @@ export class AddEventComponent {
     }
 
     this.saving.set(true);
-    this.storeThumbnail()
+    this.thumbnailText()
       .pipe(
         switchMap((thumbnail) => this.eventService.create(this.toEvent(thumbnail))),
         finalize(() => this.saving.set(false)),
       )
       .subscribe({
-        next: (event) => {
-          this.saved.set(event);
-          this.form.reset({ eventTypeId: event.eventType.id });
-        },
+        // The table shows the event; its thumbnail is not needed there
+        next: (event) => void this.router.navigate(['/admin/events'], { state: { created: { ...event, thumbnail: null } } }),
         error: (error: HttpErrorResponse) => this.showApiError(error),
       });
   }
 
-  private storeThumbnail(): Observable<string | null> {
+  private thumbnailText(): Observable<string | null> {
     const file = this.form.controls.thumbnail.value;
-    if (!file) return of(null);
-    if (this.uploaded?.file === file) return of(this.uploaded.name);
-    return this.imageResize.shrink(file).pipe(
-      switchMap((image) => this.eventService.uploadImage(image)),
-      map(({ name }) => name),
-      tap((name) => (this.uploaded = { file, name })),
-    );
+    return file ? this.imageResize.shrink(file).pipe(switchMap(toBase64)) : of(null);
   }
 
   private updatePreview(): void {
@@ -208,9 +187,9 @@ export class AddEventComponent {
       capacity: value.capacity,
       remainingCapacity: value.capacity, // no seat of a new event is taken yet
       paymentEventId: value.paymentEventId,
+      payable: !!value.price,
       description: value.description.trim() || null,
       thumbnail,
-      gallery: lines(value.gallery),
     };
   }
 
@@ -222,8 +201,7 @@ export class AddEventComponent {
     } else {
       const problem = error.error as ApiProblem | null;
       for (const { field } of problem?.errors ?? []) {
-        // The upload calls the thumbnail "file"
-        this.form.get(field === 'file' ? 'thumbnail' : field)?.setErrors({ rejected: true });
+        this.form.get(field)?.setErrors({ rejected: true });
       }
     }
     if (this.form.invalid) this.showFieldErrors();

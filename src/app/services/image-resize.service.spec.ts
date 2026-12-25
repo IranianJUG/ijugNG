@@ -1,5 +1,12 @@
 import { firstValueFrom } from 'rxjs';
-import { ImageResizeService } from './image-resize.service';
+import { ImageResizeService, toBase64 } from './image-resize.service';
+
+describe('toBase64', () => {
+  it('gives only the content of the file', async () => {
+    expect(await firstValueFrom(toBase64(new Blob(['Hi!'], { type: 'image/png' })))).toBe(btoa('Hi!'));
+    expect(await firstValueFrom(toBase64(new Blob([])))).toBe('');
+  });
+});
 
 describe('ImageResizeService', () => {
   const service = new ImageResizeService();

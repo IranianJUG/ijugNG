@@ -1,17 +1,65 @@
 :host {
+  --sky: linear-gradient(#d3e7ef, #e9f1f1 45%, #fbe9db 72%);
+  --glow: rgb(255 206 168 / 0.75);
+  --snow: rgb(255 255 255 / 0.85);
+  --peak-top: #8db7c6;
+  --peak-bottom: #e6ecea;
+  --far-top: #a5c8d3;
+  --far-bottom: #dbe8ea;
+  --near-top: #8fbac8;
+  --near-bottom: #b5d2db;
+
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background:
-    radial-gradient(60rem 26rem at 52% 64%, rgb(255 206 168 / 0.75), transparent 70%),
-    linear-gradient(#d3e7ef, #e9f1f1 45%, #fbe9db 72%);
+  background: radial-gradient(60rem 26rem at 52% 64%, var(--glow), transparent 70%), var(--sky);
+}
+
+/* Moonlight. The snow stays dim, because light text can be in front of it. */
+:host-context([data-theme='night']) {
+  --sky: linear-gradient(#07131f, #0c2433 45%, #17404f 72%);
+  --glow: rgb(96 168 190 / 0.28);
+  --snow: #3d6070;
+  --peak-top: #24495a;
+  --peak-bottom: #16384a;
+  --far-top: #163847;
+  --far-bottom: #0f2a37;
+  --near-top: #0e2733;
+  --near-bottom: #091b25;
 }
 
 svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.snow {
+  fill: var(--snow);
+}
+
+#scene-peak {
+  .top { stop-color: var(--peak-top); }
+  .bottom { stop-color: var(--peak-bottom); }
+}
+
+#scene-far {
+  .top { stop-color: var(--far-top); }
+  .bottom { stop-color: var(--far-bottom); }
+}
+
+#scene-near {
+  .top { stop-color: var(--near-top); }
+  .bottom { stop-color: var(--near-bottom); }
+}
+
+.night-sky {
+  display: none;
+}
+
+:host-context([data-theme='night']) .night-sky {
+  display: inline;
 }
 
 .layer {

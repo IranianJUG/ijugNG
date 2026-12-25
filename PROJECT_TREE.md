@@ -12,6 +12,7 @@ ijugNG/
 │   ├── app/
 │   │   ├── components/
 │   │   │   ├── about-us/
+│   │   │   ├── admin/               # Event table, add event, gallery upload
 │   │   │   ├── contact-us/
 │   │   │   ├── errors/error-404/
 │   │   │   ├── events/             # Event list and event detail

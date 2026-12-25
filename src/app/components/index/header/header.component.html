@@ -36,8 +36,18 @@
           </ul>
         </div>
         <div class="navbar-end w-auto ms-auto">
+          <button
+            type="button"
+            class="btn max-sm:px-3"
+            [attr.aria-label]="'theme.dark' | translate"
+            [attr.aria-pressed]="theme.dark()"
+            [title]="'theme.dark' | translate"
+            (click)="theme.toggle()"
+          >
+            <fa-icon [icon]="theme.dark() ? faSun : faMoon" [fixedWidth]="true" />
+          </button>
           <div class="dropdown dropdown-end">
-            <div tabindex="0" role="button" class="btn m-1" [attr.aria-label]="'languages.select' | translate">
+            <div tabindex="0" role="button" class="btn m-1 max-sm:px-3" [attr.aria-label]="'languages.select' | translate">
               <fa-icon [icon]="faInternational" />
             </div>
             <ul
@@ -94,7 +104,7 @@
                 }}</a>
               </li>
               <li>
-                <a class="font-normal text-red-500" (click)="logout()">{{
+                <a class="font-normal text-danger" (click)="logout()">{{
                   "user.logout" | translate
                 }}</a>
               </li>

@@ -19,8 +19,8 @@
   select,
   textarea {
     @apply w-full px-4 py-2 text-gray-900;
-    background: rgb(255 255 255 / 0.65);
-    border: 1px solid rgb(16 62 78 / 0.38);
+    background: var(--field);
+    border: 1px solid var(--field-line);
     border-radius: 0.875rem;
     box-shadow: var(--well-edge);
 
@@ -30,7 +30,7 @@
     }
 
     &.ng-invalid.ng-touched {
-      @apply border-red-500;
+      @apply border-danger;
     }
   }
 }
@@ -40,5 +40,5 @@
 }
 
 .error {
-  @apply mt-1 text-sm text-red-700;
+  @apply mt-1 text-sm text-danger;
 }

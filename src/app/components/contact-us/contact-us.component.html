@@ -7,13 +7,13 @@
     </h2>
 
     @if (success()) {
-      <div class="mb-4 p-3 rounded-2xl bg-green-100 text-green-800 border border-green-300">
+      <div class="mb-4 p-3 rounded-2xl bg-green-100 text-green-800 dark:border-green-300/40 dark:bg-green-950/70 dark:text-green-200 border border-green-300">
         {{ 'contact.success' | translate }}
       </div>
     }
 
     @if (error()) {
-      <div class="mb-4 p-3 rounded-2xl bg-red-100 text-red-800 border border-red-300">
+      <div class="mb-4 p-3 rounded-2xl bg-red-100 text-red-800 dark:border-red-300/40 dark:bg-red-950/70 dark:text-red-200 border border-red-300">
         {{ 'contact.error' | translate }}
       </div>
     }
@@ -31,7 +31,7 @@
           class="field-input"
         >
         @if (contactForm.controls.name.touched && contactForm.controls.name.hasError('required')) {
-          <p class="mt-1 text-sm text-red-700">{{ (contactForm.controls.message.hasError('required') ? 'auth.required' : 'auth.messageTooShort') | translate }}</p>
+          <p class="mt-1 text-sm text-danger">{{ (contactForm.controls.message.hasError('required') ? 'auth.required' : 'auth.messageTooShort') | translate }}</p>
         }
       </div>
 
@@ -45,7 +45,7 @@
           class="field-input"
         >
         @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
-          <p class="mt-1 text-sm text-red-700">{{ (contactForm.controls.email.hasError('required') ? 'auth.required' : 'auth.invalidEmail') | translate }}</p>
+          <p class="mt-1 text-sm text-danger">{{ (contactForm.controls.email.hasError('required') ? 'auth.required' : 'auth.invalidEmail') | translate }}</p>
         }
       </div>
 
@@ -58,7 +58,7 @@
           class="field-input"
         ></textarea>
         @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
-          <p class="mt-1 text-sm text-red-700">{{ 'auth.required' | translate }}</p>
+          <p class="mt-1 text-sm text-danger">{{ 'auth.required' | translate }}</p>
         }
       </div>
 

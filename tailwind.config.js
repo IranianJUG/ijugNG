@@ -1,22 +1,24 @@
-const { winter } = require('daisyui/src/theming/themes');
+const { winter, night } = require('daisyui/src/theming/themes');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  darkMode: ['selector', '[data-theme="night"]'],
   content: [
     "./src/**/*.{html,ts}",
   ],
   theme: {
     extend: {
       colors:{
-        'brand': '#0a6379',
-        // Text greys tinted with the brand colour, dark enough to read on glass
+        // These follow the light or dark style; their values are in src/styles.scss
+        'brand': 'rgb(var(--brand-rgb) / <alpha-value>)',
         'gray': {
-          '500': '#3f5762',
-          '600': '#2f4650',
-          '700': '#243b46',
-          '800': '#1a313c',
-          '900': '#102a35',
+          '500': 'rgb(var(--gray-500) / <alpha-value>)',
+          '600': 'rgb(var(--gray-600) / <alpha-value>)',
+          '700': 'rgb(var(--gray-700) / <alpha-value>)',
+          '800': 'rgb(var(--gray-800) / <alpha-value>)',
+          '900': 'rgb(var(--gray-900) / <alpha-value>)',
         },
+        'danger': 'rgb(var(--danger) / <alpha-value>)',
         'zeus': {
           '50': '#f5f6f0',
           '100': '#e9e9d8',
@@ -47,7 +49,18 @@ module.exports = {
           '--rounded-btn': '9999px',
         },
       },
-      "dracula",
+      {
+        night: {
+          ...night,
+          'secondary': '#0f7d98',
+          'secondary-content': '#ffffff',
+          'base-100': '#0e2632',
+          'base-200': '#12303d',
+          'base-300': '#1a3f4e',
+          'base-content': '#cddce2',
+          '--rounded-btn': '9999px',
+        },
+      },
     ],
   },
 }

@@ -1,4 +1,5 @@
 @if (event(); as event) {
+  @let cover = display.image(event, gallery());
   <div>
     <div class="container mx-auto px-4 py-8">
       <div class="breadcrumbs text-sm text-gray-600">
@@ -13,11 +14,11 @@
         <!-- Main card -->
         <article class="glass p-3 lg:col-span-2">
           <img
-            [src]="display.cover(event)"
+            [src]="cover ?? display.placeholder"
             (error)="display.usePlaceholder($event)"
             alt=""
             class="well h-80 w-full !rounded-[1.25rem]"
-            [class]="display.hasImage(event) ? 'object-cover' : 'object-contain p-8'"
+            [class]="cover ? 'object-cover' : 'object-contain p-8'"
           />
           <div class="p-6">
             <span class="well px-3 py-1 text-xs text-gray-700">{{ event.eventType.name }}</span>
@@ -40,7 +41,7 @@
               <dd class="text-end font-semibold text-gray-900"><bdi dir="ltr">{{ display.capacity(event) }}</bdi></dd>
             </dl>
             @if (display.hasEnded(event)) {
-              <p class="mt-5 text-center font-semibold text-red-600">{{ 'event.expired' | translate }}</p>
+              <p class="mt-5 text-center font-semibold text-danger">{{ 'event.expired' | translate }}</p>
             } @else {
               <button
                 type="button"
@@ -76,11 +77,11 @@
       </div>
 
       <!-- Gallery card -->
-      @if (event.gallery.length) {
+      @if (gallery().length) {
         <article class="mt-6 glass p-6">
           <h2 class="mb-4 text-lg font-semibold text-gray-800">{{ 'event.gallery' | translate }}</h2>
           <app-carousel
-            [items]="event.gallery"
+            [items]="gallery()"
             [visibleCount]="3"
             [scrollCount]="1"
             [responsiveOptions]="responsiveOptions"
@@ -88,7 +89,7 @@
           >
             <ng-template #carouselItem let-image>
               <img
-                [src]="display.imageUrl(image)"
+                [src]="display.galleryUrl(image)"
                 (error)="display.usePlaceholder($event)"
                 [alt]="'event.galleryImage' | translate"
                 class="h-64 w-full well object-cover"

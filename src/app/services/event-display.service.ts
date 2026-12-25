@@ -1,14 +1,27 @@
 import { inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { environment } from '../../environments/environment';
-import { JugEvent } from '../interfaces/event';
+import { GalleryImage, JugEvent } from '../interfaces/event';
 
 /** Shown when an event has no image, or its image cannot be loaded. */
 const PLACEHOLDER_IMAGE = '/iduke/iduke-256.png';
 
+/** How the first bytes of each image type look as Base64 text. */
+const BASE64_STARTS: [start: string, type: string][] = [
+  ['/9j/', 'image/jpeg'],
+  ['iVBORw0KGgo', 'image/png'],
+  ['UklGR', 'image/webp'],
+];
+
+function thumbnailUrl(base64: string | null): string | null {
+  const type = base64 && BASE64_STARTS.find(([start]) => base64.startsWith(start))?.[1];
+  return type ? `data:${type};base64,${base64}` : null;
+}
+
 /** How event values are shown, shared by the event card and the event page. */
 @Injectable({ providedIn: 'root' })
 export class EventDisplayService {
+  readonly placeholder = PLACEHOLDER_IMAGE;
   private readonly translate = inject(TranslateService);
 
   hasEnded(event: JugEvent): boolean {
@@ -35,35 +48,18 @@ export class EventDisplayService {
     return `${number.format(event.remainingCapacity)} / ${number.format(event.capacity)}`;
   }
 
-  hasImage(event: JugEvent): boolean {
-    return !!event.thumbnail || event.gallery.length > 0;
+  /** The thumbnail, else the first gallery image, else null. */
+  image(event: JugEvent, gallery: GalleryImage[] = []): string | null {
+    return thumbnailUrl(event.thumbnail) ?? (gallery.length ? this.galleryUrl(gallery[0]) : null);
   }
 
-  /** Image for event cards: the thumbnail, else the first gallery image. */
-  cardImage(event: JugEvent): string {
-    return this.thumbnailUrl(event) ?? this.galleryCover(event) ?? PLACEHOLDER_IMAGE;
-  }
-
-  /** Large image for the event page: the first gallery image, else the thumbnail. */
-  cover(event: JugEvent): string {
-    return this.galleryCover(event) ?? this.thumbnailUrl(event) ?? PLACEHOLDER_IMAGE;
-  }
-
-  imageUrl(image: string): string {
-    return image.startsWith('https://') ? image : environment.IMAGE_URL + image;
+  galleryUrl(image: GalleryImage): string {
+    return `${environment.GALLERY_API_URL}/${image.id}/content`;
   }
 
   usePlaceholder(error: Event): void {
     const image = error.target as HTMLImageElement;
     if (!image.src.endsWith(PLACEHOLDER_IMAGE)) image.src = PLACEHOLDER_IMAGE;
-  }
-
-  private thumbnailUrl(event: JugEvent): string | null {
-    return event.thumbnail ? `${environment.EVENT_API_URL}/images/${event.thumbnail}` : null;
-  }
-
-  private galleryCover(event: JugEvent): string | null {
-    return event.gallery.length ? this.imageUrl(event.gallery[0]) : null;
   }
 
   private get locale(): string {
